@@ -66,7 +66,7 @@ namespace MusicTowers
             if (_selected != pad) { _building = null; _buildPick = -1; }
             _selected = pad;
             _marker.SetActive(pad != null);
-            if (pad) _marker.transform.position = pad.transform.position + Vector3.up * 0.05f;
+            if (pad) _marker.transform.position = new Vector3(pad.transform.position.x, 0.16f, pad.transform.position.z); // just above the pad top
         }
 
         public bool PointerOverHud(Vector2 screenPos)
@@ -83,7 +83,7 @@ namespace MusicTowers
         {
             // The kit's glowing rune ring, laid flat under the selected tower. The art is drawn already squashed by
             // perspective, so the quad is stretched back into a circle.
-            var shader = Shader.Find("Sprites/Default");
+            var shader = Shader.Find("Woodana/Fx"); // the project's own additive shader, known to render in builds
             var ring = T("select_ring");
             if (shader == null || ring == null)
             {
@@ -96,7 +96,10 @@ namespace MusicTowers
             Destroy(q.GetComponent<Collider>());
             q.transform.rotation = Quaternion.Euler(90, 0, 0);
             q.transform.localScale = new Vector3(2.6f, 2.6f * ring.height / ring.width * 2f, 1f);
-            q.GetComponent<Renderer>().sharedMaterial = new Material(shader) { mainTexture = ring, renderQueue = 3100 };
+            var mat = new Material(shader) { name = "Selection Ring", renderQueue = 3100 };
+            mat.SetTexture("_MainTex", ring);
+            mat.SetColor(Look.TintId, new Color(1.4f, 1.3f, 1.1f, 1f));
+            q.GetComponent<Renderer>().sharedMaterial = mat;
             return q;
         }
 
