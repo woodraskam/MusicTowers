@@ -1,0 +1,45 @@
+# Unity YAML: text, merge with Unity's Smart Merge (UnityYAMLMerge) if configured
+*.unity     text merge=unityyamlmerge eol=lf
+*.prefab    text merge=unityyamlmerge eol=lf
+*.asset     text merge=unityyamlmerge eol=lf
+*.mat       text merge=unityyamlmerge eol=lf
+*.anim      text merge=unityyamlmerge eol=lf
+*.controller text merge=unityyamlmerge eol=lf
+*.overrideController text merge=unityyamlmerge eol=lf
+*.meta      text eol=lf
+*.cs        text diff=csharp
+*.shader    text
+*.hlsl      text
+*.shadergraph text
+*.inputactions text
+
+# Git LFS: models (Meshy exports), textures, audio, video, fonts
+*.fbx filter=lfs diff=lfs merge=lfs -text
+*.FBX filter=lfs diff=lfs merge=lfs -text
+*.glb filter=lfs diff=lfs merge=lfs -text
+*.gltf filter=lfs diff=lfs merge=lfs -text
+*.obj filter=lfs diff=lfs merge=lfs -text
+*.blend filter=lfs diff=lfs merge=lfs -text
+*.png filter=lfs diff=lfs merge=lfs -text
+*.jpg filter=lfs diff=lfs merge=lfs -text
+*.jpeg filter=lfs diff=lfs merge=lfs -text
+*.tga filter=lfs diff=lfs merge=lfs -text
+*.psd filter=lfs diff=lfs merge=lfs -text
+*.tif filter=lfs diff=lfs merge=lfs -text
+*.exr filter=lfs diff=lfs merge=lfs -text
+*.hdr filter=lfs diff=lfs merge=lfs -text
+*.wav filter=lfs diff=lfs merge=lfs -text
+*.mp3 filter=lfs diff=lfs merge=lfs -text
+*.ogg filter=lfs diff=lfs merge=lfs -text
+*.mp4 filter=lfs diff=lfs merge=lfs -text
+*.ttf filter=lfs diff=lfs merge=lfs -text
+*.otf filter=lfs diff=lfs merge=lfs -text
+
+# Music: the SoundFont (about 11 MB, rebuilt rarely) and MIDI files stay in plain git, so clones and CI
+# don't spend Git LFS bandwidth on them
+*.sf2 binary
+*.mid binary
+*.midi binary
+
+# Exceptions to LFS go here when a cloud session has to push a small binary (the cloud proxy blocks LFS uploads),
+# e.g. a reference image:  Design/Art/Towers/ref/*.jpg -filter -diff -merge binary
