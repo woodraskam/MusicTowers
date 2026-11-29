@@ -1,0 +1,19 @@
+{
+    "name": "MusicTowers.Editor",
+    "rootNamespace": "MusicTowers.EditorTools",
+    "references": [
+        "MusicTowers.Core",
+        "MusicTowers.Runtime"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

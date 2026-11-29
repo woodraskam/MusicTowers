@@ -1,0 +1,254 @@
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+namespace MusicTowers
+{
+    /// <summary>A tower spot. Pads next to a speaker stone give their tower the harmony boost.</summary>
+    public sealed class Pad : MonoBehaviour
+    {
+        public int Index;
+        public PadDef Def;
+        public Tower Tower;
+    }
+
+    public enum LevelState
+    {
+        Build,
+        Wave,
+        Won,
+        Lost,
+    }
+
+    /// <summary>
+    /// One level: waves on the song clock, Groove (in-level money), the fans (lives), and the towers. The song
+    /// never stops between waves: build breaks are bars of the same loop, and waves start on bar lines.
+    /// </summary>
+    public sealed class LevelRunner : MonoBehaviour
+    {
+        public DesignData Data { get; private set; }
+        public Conductor Conductor { get; private set; }
+        public PathLine Path { get; private set; }
+        public MoshCrowd Crowd { get; private set; }
+        public LevelState State { get; private set; } = LevelState.Build;
+        public int Groove { get; private set; }
+        public int Fans { get; private set; }
+        public int StartFans { get; private set; }
+        /// <summary>The wave playing, or the next one during a build break (0-based).</summary>
+        public int WaveIndex { get; private set; }
+        public long NextWaveStep { get; private set; }
+        public long WaveEndStep { get; private set; }
+        public int Kills { get; private set; }
+        public int Leaks { get; private set; }
+        public bool Hard { get; private set; }
+        public string Message;
+
+        public readonly List<Tower> Towers = new();
+        public readonly List<Enemy> Enemies = new();
+        public readonly List<Pad> Pads = new();
+
+        readonly List<SpawnAt> _spawns = new();
+        int _nextSpawn;
+        Transform _enemyRoot;
+
+        public int WaveCount => Data.Level.waves.Length;
+
+        public void Init(DesignData data, Conductor conductor, PathLine path, MoshCrowd crowd, bool hard)
+        {
+            Data = data;
+            Conductor = conductor;
+            Path = path;
+            Crowd = crowd;
+            Hard = hard;
+            Groove = data.Level.startGroove;
+            StartFans = Fans = hard ? data.Level.fansHard : data.Level.fans;
+            crowd.SetFans(Fans);
+            _enemyRoot = new GameObject("Enemies").transform;
+            NextWaveStep = (long)data.Level.breakBars * BeatClock.StepsPerBar;
+            conductor.StepStarted += OnStep;
+        }
+
+        void OnDestroy()
+        {
+            if (Conductor) Conductor.StepStarted -= OnStep;
+        }
+
+        // ------------------------------------------------------------------ waves
+
+        void OnStep(long step)
+        {
+            if (State == LevelState.Lost || State == LevelState.Won) return;
+
+            if (State == LevelState.Build && WaveIndex < WaveCount && step >= NextWaveStep)
+                StartWave(step);
+
+            while (_nextSpawn < _spawns.Count && _spawns[_nextSpawn].Step <= step)
+                Spawn(_spawns[_nextSpawn++].Enemy);
+
+            if (State == LevelState.Wave && step >= WaveEndStep)
+                EndWave(step);
+
+            if (State == LevelState.Build && WaveIndex >= WaveCount && Enemies.Count == 0)
+                Finish(true);
+
+            Conductor.Metronome = Towers.Count == 0;
+        }
+
+        void StartWave(long step)
+        {
+            var wave = Data.Level.waves[WaveIndex];
+            _spawns.Clear();
+            _spawns.AddRange(WavePlan.Spawns(wave, step));
+            _nextSpawn = 0;
+            WaveEndStep = step + WavePlan.LengthSteps(wave);
+            State = LevelState.Wave;
+            Message = WaveIndex == WaveCount - 1 ? "Final wave: the headliner is here!" : $"Wave {WaveIndex + 1}";
+        }
+
+        void EndWave(long step)
+        {
+            // Anything not spawned yet (the plan clips spawns to the wave) is dropped.
+            _nextSpawn = _spawns.Count;
+            WaveIndex++;
+            State = LevelState.Build;
+            NextWaveStep = step + (long)Data.Level.breakBars * BeatClock.StepsPerBar;
+            Message = WaveIndex < WaveCount ? $"Build break: wave {WaveIndex + 1} in {Data.Level.breakBars} bars" : "Clear the stage!";
+        }
+
+        /// <summary>Skip the rest of the build break: the next wave starts on the next bar line.</summary>
+        public void CallWaveNow()
+        {
+            if (State != LevelState.Build || WaveIndex >= WaveCount) return;
+            NextWaveStep = BeatClock.NextBarStart(Conductor.CurrentStep + 1);
+        }
+
+        void Spawn(string id)
+        {
+            if (!Data.Enemies.TryGetValue(id, out var def))
+            {
+                Debug.LogWarning("[MusicTowers] Unknown enemy " + id);
+                return;
+            }
+            var go = new GameObject(id);
+            go.transform.SetParent(_enemyRoot, false);
+            var e = go.AddComponent<Enemy>();
+            e.Init(def, Path, this, Hard ? 1.25f : 1f);
+            Enemies.Add(e);
+        }
+
+        public void OnKilled(Enemy e)
+        {
+            Enemies.Remove(e);
+            Groove += e.Def.reward;
+            Kills++;
+        }
+
+        public void OnLeaked(Enemy e)
+        {
+            Enemies.Remove(e);
+            if (State == LevelState.Lost) return;
+            Leaks++;
+            var lost = Mathf.Min(Fans, e.Def.leak);
+            Fans -= lost;
+            Crowd.ScareOff(lost);
+            if (Fans <= 0) Finish(false);
+        }
+
+        void Finish(bool won)
+        {
+            State = won ? LevelState.Won : LevelState.Lost;
+            Message = won ? $"Encore! {Stars} star{(Stars == 1 ? "" : "s")}" : "The crowd went home.";
+            if (!won)
+            {
+                foreach (var t in Towers) Conductor.Unregister(t);
+                Conductor.Metronome = false;
+            }
+        }
+
+        /// <summary>Stars from fans kept (harmony bonuses join this later): 3 at 90%+, 2 at 50%+, else 1.</summary>
+        public int Stars
+        {
+            get
+            {
+                if (State != LevelState.Won) return 0;
+                var kept = Fans / (float)StartFans;
+                return kept >= 0.9f ? 3 : kept >= 0.5f ? 2 : 1;
+            }
+        }
+
+        // ------------------------------------------------------------------ towers
+
+        /// <summary>The first bar line far enough ahead that its sounds haven't been scheduled yet.</summary>
+        public long NextBarForChanges()
+        {
+            var clock = Conductor.Clock;
+            var scheduledUpTo = clock.StepIndexAt(AudioSettings.dspTime + Conductor.LookAhead) + 1;
+            return BeatClock.NextBarStart(System.Math.Max(0, scheduledUpTo));
+        }
+
+        public bool CanAfford(int cost) => Groove >= cost;
+        public bool CanSwap => State == LevelState.Build;
+
+        public static int UpgradeCost(Tower t) => t.Tier >= Mathf.Min(Tower.MaxTier, t.Segment.tiers.Length) ? -1 : t.Segment.tiers[t.Tier].cost;
+
+        public Tower Place(Pad pad, SegmentDef segment)
+        {
+            if (pad.Tower != null || !CanAfford(segment.cost) || State is LevelState.Lost or LevelState.Won) return null;
+            Groove -= segment.cost;
+            var go = new GameObject("Tower");
+            go.transform.position = pad.transform.position;
+            var t = go.AddComponent<Tower>();
+            t.Init(this, pad, segment);
+            t.Spent = segment.cost;
+            pad.Tower = t;
+            Towers.Add(t);
+            Conductor.Metronome = false;
+            return t;
+        }
+
+        public bool Upgrade(Tower t)
+        {
+            var cost = UpgradeCost(t);
+            if (cost < 0 || !CanAfford(cost)) return false;
+            Groove -= cost;
+            t.Spent += cost;
+            t.SetPattern(t.Segment, t.Tier + 1, NextBarForChanges());
+            return true;
+        }
+
+        /// <summary>Swap to another segment of the same instrument, keeping the tier. Build breaks only.</summary>
+        public bool Swap(Tower t, SegmentDef segment)
+        {
+            if (!CanSwap || segment == t.Segment || segment.Instrument != t.Instrument || !CanAfford(Data.Level.swapFee)) return false;
+            Groove -= Data.Level.swapFee;
+            t.Spent += Data.Level.swapFee;
+            t.SetPattern(segment, t.Tier, NextBarForChanges());
+            return true;
+        }
+
+        // ------------------------------------------------------------------ targeting
+
+        public Enemy FirstInRange(Vector3 from, float range, long step)
+        {
+            Enemy best = null;
+            foreach (var e in Enemies)
+            {
+                if (!e.CanBeHit(step) || Flat(e.transform.position - from) > range) continue;
+                if (best == null || e.Distance > best.Distance) best = e;
+            }
+            return best;
+        }
+
+        public List<Enemy> FirstNInRange(Vector3 from, float range, long step, int n) =>
+            Enemies.Where(e => e.CanBeHit(step) && Flat(e.transform.position - from) <= range)
+                .OrderByDescending(e => e.Distance).Take(n).ToList();
+
+        public List<Enemy> InRadius(Vector3 center, float radius) =>
+            Enemies.Where(e => Flat(e.transform.position - center) <= radius).ToList();
+
+        static float Flat(Vector3 v) => new Vector2(v.x, v.z).magnitude;
+
+        /// <summary>0-1: how full the song is (towers and tiers), which makes the crowd rowdier.</summary>
+        public float SongFullness => Mathf.Clamp01(Towers.Sum(t => t.Tier) / 18f);
+    }
+}

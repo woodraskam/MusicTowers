@@ -1,0 +1,30 @@
+{
+  "instruments": [
+    {
+      "instrument": "Drums", "pitched": false, "octave": 0, "volume": 0.9,
+      "samples": [
+        { "name": "kick",  "placeholder": "kick" },
+        { "name": "snare", "placeholder": "snare" },
+        { "name": "hat",   "placeholder": "hat" },
+        { "name": "tom",   "placeholder": "tom" },
+        { "name": "crash", "placeholder": "crash" }
+      ]
+    },
+    {
+      "instrument": "Bass", "pitched": true, "octave": 2, "volume": 0.8,
+      "samples": [ { "name": "bass", "rootMidi": 40, "placeholder": "bass" } ]
+    },
+    {
+      "instrument": "Guitar", "pitched": true, "octave": 3, "volume": 0.45,
+      "samples": [ { "name": "guitar", "rootMidi": 52, "placeholder": "guitar" } ]
+    },
+    {
+      "instrument": "Keys", "pitched": true, "octave": 4, "volume": 0.35,
+      "samples": [ { "name": "keys", "rootMidi": 64, "placeholder": "keys" } ]
+    },
+    {
+      "instrument": "Synth", "pitched": true, "octave": 4, "volume": 0.35,
+      "samples": [ { "name": "lead", "rootMidi": 64, "placeholder": "lead" } ]
+    }
+  ]
+}
