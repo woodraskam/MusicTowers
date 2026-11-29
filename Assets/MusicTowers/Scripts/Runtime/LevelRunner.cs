@@ -186,6 +186,13 @@ namespace MusicTowers
             return BeatClock.NextBarStart(System.Math.Max(0, scheduledUpTo));
         }
 
+        /// <summary>The first beat far enough ahead that its sounds haven't been scheduled yet (for previews).</summary>
+        public long NextBeatForChanges()
+        {
+            var scheduledUpTo = System.Math.Max(0, Conductor.Clock.StepIndexAt(AudioSettings.dspTime + Conductor.LookAhead) + 1);
+            return (scheduledUpTo + BeatClock.StepsPerBeat - 1) / BeatClock.StepsPerBeat * BeatClock.StepsPerBeat;
+        }
+
         public bool CanAfford(int cost) => Groove >= cost;
         public bool CanSwap => State == LevelState.Build;
 
@@ -206,13 +213,18 @@ namespace MusicTowers
             return t;
         }
 
-        public bool Upgrade(Tower t)
+        /// <summary>
+        /// Buy the next tier with one of its combos. A previewed option is already in the mix, so it stays from the next
+        /// beat; otherwise the upgrade joins on the next bar line.
+        /// </summary>
+        public bool Upgrade(Tower t, int option = 0)
         {
             var cost = UpgradeCost(t);
             if (cost < 0 || !CanAfford(cost)) return false;
             Groove -= cost;
             t.Spent += cost;
-            t.SetPattern(t.Segment, t.Tier + 1, NextBarForChanges());
+            var from = t.PreviewOption == option ? NextBeatForChanges() : NextBarForChanges();
+            t.SetPattern(t.Segment, t.Tier + 1, from, option);
             return true;
         }
 

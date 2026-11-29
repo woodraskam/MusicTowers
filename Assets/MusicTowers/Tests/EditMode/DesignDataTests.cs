@@ -19,13 +19,21 @@ namespace MusicTowers.Tests
 
             foreach (var seg in data.Segments.Values)
             {
-                var previous = 0;
-                for (var tier = 1; tier <= seg.tiers.Length; tier++)
+                // Every combo of upgrade options adds notes on top of the tier below it.
+                for (var option = 0; option < 3; option++)
                 {
-                    var p = data.Compile(seg, tier);
-                    Assert.Greater(p.HitCount + p.Hits.Sum(h => h.ChordSize), previous, $"{seg.id} tier {tier} should add notes");
-                    previous = p.HitCount + p.Hits.Sum(h => h.ChordSize);
+                    var choices = Enumerable.Repeat(option, seg.tiers.Length).ToArray();
+                    var previous = 0;
+                    for (var tier = 1; tier <= seg.tiers.Length; tier++)
+                    {
+                        var p = data.Compile(seg, tier, choices);
+                        var notes = p.Hits.Sum(h => h.ChordSize);
+                        Assert.Greater(notes, previous, $"{seg.id} tier {tier} option {option} should add notes");
+                        previous = notes;
+                    }
                 }
+                foreach (var tier in seg.tiers.Skip(1))
+                    Assert.AreEqual(3, tier.OptionCount, $"{seg.id}: each upgrade offers three combos");
             }
         }
 

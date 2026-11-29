@@ -29,9 +29,11 @@ namespace MusicTowers.Tests
                 {
                     var inst = instruments.Single(i => i.Instrument == s.Instrument);
                     for (var tier = 1; tier <= s.tiers.Length; tier++)
+                    for (var option = 0; option < s.tiers[tier - 1].OptionCount; option++)
                     {
-                        var p = PatternCompiler.Compile(s, tier, inst, level.key, level.scale);
-                        TestContext.WriteLine($"{s.id} t{tier}: " + string.Join(" ", p.Hits.Select(h =>
+                        var choices = Enumerable.Repeat(option, s.tiers.Length).ToArray();
+                        var p = PatternCompiler.Compile(s, tier, inst, level.key, level.scale, choices);
+                        TestContext.WriteLine($"{s.id} t{tier} o{option}: " + string.Join(" ", p.Hits.Select(h =>
                             h.Step + ":" + string.Join("/", h.Notes.Select(n => n.Midi >= 0 ? MusicTheory.NoteName(n.Midi) : n.Sample)))));
                     }
                 }

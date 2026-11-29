@@ -64,23 +64,34 @@ def check_segments(samples, show):
             if len(seg.get("tiers", [])) != 3:
                 err(where, f"{sid}: expected 3 tiers, found {len(seg.get('tiers', []))}")
             for t, tier in enumerate(seg.get("tiers", []), 1):
-                hits = 0
-                for lane in tier.get("lanes", []):
-                    steps = clean(lane["steps"])
-                    if len(steps) != length:
-                        err(where, f"{sid} tier {t} lane {lane['sample']}: {len(steps)} steps, expected {length}")
-                    bad = set(steps) - set("xX-.")
-                    if bad:
-                        err(where, f"{sid} tier {t}: bad step characters {''.join(sorted(bad))}")
-                    if steps and steps[0] == "-":
-                        err(where, f"{sid} tier {t} lane {lane['sample']}: starts with a hold")
-                    if lane["sample"] not in samples[inst]:
-                        err(where, f"{sid} tier {t}: {inst} has no sample {lane['sample']}")
-                    hits += sum(c in "xX" for c in steps)
-                    if show:
-                        print(f"  {sid:22} t{t} {lane['sample']:7} d{lane.get('degree', 0):>3} {lane['steps']}")
-                if hits == 0:
-                    err(where, f"{sid} tier {t}: adds no notes")
+                # Tier 1 is plain lanes; upgrade tiers offer options (combos the player previews and picks).
+                choices = [(o.get("name", "?"), o.get("lanes", [])) for o in tier.get("options", [])] or [("", tier.get("lanes", []))]
+                if t == 1 and tier.get("options"):
+                    err(where, f"{sid} tier 1: options are for upgrade tiers only")
+                if t > 1 and tier.get("options") and tier.get("lanes"):
+                    err(where, f"{sid} tier {t}: has both lanes and options")
+                names = [n for n, _ in choices]
+                if len(set(names)) != len(names):
+                    err(where, f"{sid} tier {t}: duplicate option names")
+                for oname, lanes in choices:
+                    label = f"{sid} tier {t}" + (f" '{oname}'" if oname else "")
+                    hits = 0
+                    for lane in lanes:
+                        steps = clean(lane["steps"])
+                        if len(steps) != length:
+                            err(where, f"{label} lane {lane['sample']}: {len(steps)} steps, expected {length}")
+                        bad = set(steps) - set("xX-.")
+                        if bad:
+                            err(where, f"{label}: bad step characters {''.join(sorted(bad))}")
+                        if steps and steps[0] == "-":
+                            err(where, f"{label} lane {lane['sample']}: starts with a hold")
+                        if lane["sample"] not in samples[inst]:
+                            err(where, f"{label}: {inst} has no sample {lane['sample']}")
+                        hits += sum(c in "xX" for c in steps)
+                        if show:
+                            print(f"  {sid:22} t{t} {oname[:14]:14} {lane['sample']:7} d{lane.get('degree', 0):>3} {lane['steps']}")
+                    if hits == 0:
+                        err(where, f"{label}: adds no notes")
     return segs
 
 

@@ -57,6 +57,7 @@ namespace MusicTowers
 
             _hud = gameObject.AddComponent<PrototypeHud>();
             _hud.Init(_runner);
+            if (PrototypeAutopilot.Requested) gameObject.AddComponent<PrototypeAutopilot>().Init(_runner);
 
             conductor.Begin(level.bpm, data, bank);
             Debug.Log($"[MusicTowers] {level.name}: {level.key} {level.scale}, {level.bpm} BPM, {level.waves.Length} waves, " +
@@ -133,7 +134,10 @@ namespace MusicTowers
         void Click(Vector2 screen)
         {
             var ray = _camera.ScreenPointToRay(screen);
-            if (Physics.Raycast(ray, out var hit, 200f) && hit.collider.GetComponentInParent<Pad>() is { } pad)
+            Pad pad = null;
+            if (Physics.Raycast(ray, out var hit, 200f))
+                pad = hit.collider.GetComponentInParent<Pad>() ?? hit.collider.GetComponentInParent<Tower>()?.Pad;
+            if (pad != null)
                 _hud.Select(pad);
             else
                 _hud.Select(null);
