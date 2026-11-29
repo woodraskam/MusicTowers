@@ -30,6 +30,14 @@ gives it a Woodana/Toon material and saves `Resources/Towers/<tower>_<base|t1|t2
 `Design/Art/Towers/review/tower_prefabs_review.png`. `TowerArt` picks the model per tier: tier 1 shows the base
 model, tier 2 the t1 model, tier 3 the maxed t3 model. Synth models are built too; the synth tower stays locked.
 
+### HUD
+
+The gameplay HUD is `RuneHud`, the "carved rune frame" direction (`Design/Art/HUD/hud_rune.png`; the other
+directions are in `Design/Art/HUD/sheets`). It is drawn in IMGUI from kit pieces in `Resources/HUD`: concept and kit
+sheets come from `Tools/Art/gen_hud_concepts.sh` (local Codex), and `python Tools/Art/cut_hud_kit.py` cuts the kit
+sheets and the tower portraits into transparent PNGs (`HudTextureImport` keeps them unscaled and uncompressed).
+Fonts are Cinzel and Nunito from Secret of Woodana (OFL). `PrototypeHud` stays only to show level load errors.
+
 ### Woodana enemy art
 
 Enemies reuse Secret of Woodana's art only, with new path-following brains. With a SecretOfWoodana checkout next
@@ -53,7 +61,7 @@ Builds\Windows\MusicTowers.exe -autoplay -autoplay-shots shots -logFile autoplay
 | Path | What |
 |---|---|
 | `Assets/MusicTowers/Scripts/Core/` | Engine-free beat core: keys and scales, the 16th-note `BeatClock`, `PatternCompiler` (segment + tier + key → notes), `WavePlan`. No `UnityEngine`, so it also runs under plain .NET |
-| `Assets/MusicTowers/Scripts/Runtime/` | `Conductor` (dspTime scheduling), `SampleBank` + `PlaceholderSynth`, `Tower`, `Enemy`, `LevelRunner`, `MoshCrowd`, `PrototypeBootstrap`, `PrototypeHud` |
+| `Assets/MusicTowers/Scripts/Runtime/` | `Conductor` (dspTime scheduling), `SampleBank` + `PlaceholderSynth`, `Tower`, `Enemy`, `LevelRunner`, `MoshCrowd`, `PrototypeBootstrap`, `RuneHud` (the HUD), `PrototypeHud` |
 | `Assets/MusicTowers/Editor/` | Woodana enemy importer, the build step that ships `Design/` in StreamingAssets |
 | `Assets/MusicTowers/Resources/` | Shaders (Woodana/Toon, Woodana/Fx), recorded samples, imported enemy prefabs |
 | `Assets/MusicTowers/Tests/EditMode/` | Unity Test Runner tests (beat core + the real design files) |

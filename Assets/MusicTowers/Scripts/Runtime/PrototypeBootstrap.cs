@@ -18,7 +18,7 @@ namespace MusicTowers
 
         Camera _camera;
         LevelRunner _runner;
-        PrototypeHud _hud;
+        RuneHud _hud;
         float _yaw, _zoom = 1;
         Vector3 _focus;
 
@@ -55,7 +55,7 @@ namespace MusicTowers
             BuildPads(level, _runner);
             _runner.Init(data, conductor, path, crowd, hard);
 
-            _hud = gameObject.AddComponent<PrototypeHud>();
+            _hud = gameObject.AddComponent<RuneHud>();
             _hud.Init(_runner);
             if (PrototypeAutopilot.Requested) gameObject.AddComponent<PrototypeAutopilot>().Init(_runner);
 
