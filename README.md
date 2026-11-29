@@ -13,11 +13,22 @@ Open `Assets/Scenes/Prototype.unity` and press Play. The scene holds a single `P
 whole level from `Design/Levels/rock_01.level.json`: path, pads, speaker stones, mosh pit, camera and HUD.
 
 - Click a pad to place a tower. It joins the song on the next bar line.
-- Click a tower's pad to upgrade it (each tier adds notes) or, during a build break, swap its segment.
+- Click a tower (or its pad) to upgrade it. Each upgrade offers three combos to add to the tower's track: click one
+  to hear it in the live mix from the next beat (sound only, it doesn't shoot yet), then **Accept** to buy it or
+  **Cancel**. During a build break you can also swap the tower's segment.
 - Scroll to zoom, Q/E to rotate a little, H to hide the help.
 
 Until FM-1 samples are recorded, every instrument plays a small synthesised placeholder voice (see
 `Tools/Audio/README.md`). Until the Woodana enemy art is imported, enemies are coloured shapes (see below).
+
+### Tower art
+
+The towers are the Meshy family B "living instrument" models (`Art/Models/Towers`, copied as FBX + base colour into
+`Assets/MusicTowers/Towers/Models`). **Music Towers > Rebuild Tower Prefabs** (`TowerSetup`, the same pattern as
+Woodana's "Rebuild &lt;Name&gt;" scripts) bakes each model into a mesh that stands on the pad facing the camera,
+gives it a Woodana/Toon material and saves `Resources/Towers/<tower>_<base|t1|t2|t3>.prefab`, plus a review sheet at
+`Design/Art/Towers/review/tower_prefabs_review.png`. `TowerArt` picks the model per tier: tier 1 shows the base
+model, tier 2 the t1 model, tier 3 the maxed t3 model. Synth models are built too; the synth tower stays locked.
 
 ### Woodana enemy art
 
@@ -26,6 +37,16 @@ to this one (`..\SecretOfWoodana`), run **Music Towers > Import Woodana Enemy Ar
 Shardling, RunestoneRam and Hushbell into `Assets/MusicTowers/Enemies/`, strips Woodana's gameplay scripts and
 saves art-only prefabs in `Assets/MusicTowers/Resources/Enemies/`. **Music Towers > Set SecretOfWoodana Folder...**
 points it somewhere else. The copied meshes and textures are LFS files, so commit them from the PC.
+
+### Autoplay smoke test
+
+Start a player build with `-autoplay` (and optionally `-autoplay-shots <folder>`): `PrototypeAutopilot` places and
+upgrades towers by itself, logs every wave to the player log, saves a few screenshots and quits when the level is won
+or lost. Normal play is unaffected.
+
+```
+Builds\Windows\MusicTowers.exe -autoplay -autoplay-shots shots -logFile autoplay.log
+```
 
 ## Layout
 

@@ -49,6 +49,18 @@ namespace MusicTowers
                 art.transform.localRotation = Quaternion.identity;
                 _animator = art.GetComponentInChildren<Animator>();
                 PlayWalk();
+                // Woodana sizes its enemies for a third-person camera; scale them to read from the tower camera.
+                if (Def.height > 0)
+                {
+                    var rs = art.GetComponentsInChildren<Renderer>();
+                    if (rs.Length > 0)
+                    {
+                        var b = rs[0].bounds;
+                        foreach (var r in rs) b.Encapsulate(r.bounds);
+                        var h = b.size.y;
+                        if (h > 0.01f) art.transform.localScale *= Def.height / h;
+                    }
+                }
             }
             else
             {
@@ -79,7 +91,7 @@ namespace MusicTowers
             // Health bar: a dark back and a coloured fill that shrinks.
             _barRoot = new GameObject("HealthBar").transform;
             _barRoot.SetParent(transform, false);
-            _barRoot.localPosition = new Vector3(0, 1.3f * Mathf.Max(1, Def.scale * 0.8f), 0);
+            _barRoot.localPosition = new Vector3(0, (Def.height > 0 ? Def.height * Def.scale + 0.35f : 1.3f * Mathf.Max(1, Def.scale * 0.8f)), 0);
             Look.Shape(PrimitiveType.Cube, _barRoot, Vector3.zero, new Vector3(0.9f, 0.08f, 0.08f), new Color(0.1f, 0.1f, 0.1f));
             _bar = Look.Shape(PrimitiveType.Cube, _barRoot, new Vector3(0, 0, -0.01f), new Vector3(0.88f, 0.1f, 0.1f), Look.Hex("#6bff6b")).transform;
             _barRoot.gameObject.SetActive(false);

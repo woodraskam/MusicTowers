@@ -85,7 +85,9 @@ namespace MusicTowers
     {
         public const float DefaultVelocity = 0.8f;
 
-        public static CompiledPattern Compile(SegmentDef segment, int tier, InstrumentDef instrument, string key, string scale)
+        /// <param name="choices">The option picked at each tier (index by tier - 1; tier 1 has none). Missing entries pick option 0.</param>
+        public static CompiledPattern Compile(SegmentDef segment, int tier, InstrumentDef instrument, string key, string scale,
+            IReadOnlyList<int> choices = null)
         {
             if (segment == null) throw new ArgumentNullException(nameof(segment));
             if (instrument == null) throw new ArgumentNullException(nameof(instrument));
@@ -100,7 +102,8 @@ namespace MusicTowers
 
             for (var t = 0; t < tier; t++)
             {
-                foreach (var lane in segment.tiers[t].lanes ?? Array.Empty<LaneDef>())
+                var choice = choices != null && t < choices.Count ? choices[t] : 0;
+                foreach (var lane in segment.tiers[t].LanesFor(choice))
                 {
                     var steps = Clean(lane.steps);
                     if (steps.Length != length)

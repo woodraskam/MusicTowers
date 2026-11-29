@@ -48,6 +48,28 @@ namespace MusicTowers
     {
         /// <summary>Groove to upgrade to this tier (ignored for tier 1, whose price is the segment's cost).</summary>
         public int cost;
+        /// <summary>Tier 1's lanes. Upgrade tiers use <see cref="options"/> instead (lanes still works for a single choice).</summary>
+        public LaneDef[] lanes = Array.Empty<LaneDef>();
+        /// <summary>The combos an upgrade offers (three in the rock set): the player previews them in the mix and picks one.</summary>
+        public OptionDef[] options = Array.Empty<OptionDef>();
+
+        public int OptionCount => options != null && options.Length > 0 ? options.Length : 1;
+
+        /// <summary>The lanes this tier adds for a choice (clamped), or <see cref="lanes"/> if it has no options.</summary>
+        public LaneDef[] LanesFor(int choice) =>
+            options != null && options.Length > 0 ? options[Math.Max(0, Math.Min(choice, options.Length - 1))].lanes ?? Array.Empty<LaneDef>()
+                : lanes ?? Array.Empty<LaneDef>();
+
+        public string OptionName(int choice) =>
+            options != null && options.Length > 0 ? options[Math.Max(0, Math.Min(choice, options.Length - 1))].name : "";
+    }
+
+    /// <summary>One upgrade combo: a named set of lanes added on top of the tiers below it.</summary>
+    [Serializable]
+    public class OptionDef
+    {
+        public string name = "";
+        public string description = "";
         public LaneDef[] lanes = Array.Empty<LaneDef>();
     }
 
@@ -127,6 +149,8 @@ namespace MusicTowers
         public string role = "";
         /// <summary>Woodana enemy whose art this uses (Resources/Enemies/&lt;art&gt;), placeholder shape if not imported.</summary>
         public string art = "";
+        /// <summary>Metres tall the art is scaled to (before <see cref="scale"/>); 0 keeps the Woodana size.</summary>
+        public float height;
         public float scale = 1f;
         public float health = 10f;
         /// <summary>Metres per second along the path.</summary>

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -20,7 +21,8 @@ namespace MusicTowers
         public int Spent;
 
         LevelRunner _runner;
-        CompiledPattern _pattern, _pending;
+        CompiledPattern _pattern, _pending, _committed;
+        readonly int[] _choices = new int[MaxTier];
         long _activeFrom, _pendingFrom;
         float _buffMult = 1, _buffUntil, _pulse;
         Transform _head;
@@ -29,6 +31,21 @@ namespace MusicTowers
         Color _color;
 
         public const int MaxTier = 3;
+        /// <summary>The Meshy towers are built at real size (2-3 m); drawn a little larger to read from the tower camera.</summary>
+        public const float ModelScale = 1.4f;
+
+        /// <summary>The upgrade combo picked at each tier (index tier - 1; tier 1 has no choice).</summary>
+        public IReadOnlyList<int> Choices => _choices;
+
+        /// <summary>The upgrade option playing as a preview (sound only), or -1.</summary>
+        public int PreviewOption { get; private set; } = -1;
+
+        public int MaxTierForSegment => Mathf.Min(MaxTier, Segment.tiers.Length);
+
+        /// <summary>The combos the next upgrade offers, or null at max tier.</summary>
+        public OptionDef[] NextOptions => Tier >= MaxTierForSegment ? null
+            : Segment.tiers[Tier].options is { Length: > 0 } o ? o
+            : new[] { new OptionDef { name = "Add notes", lanes = Segment.tiers[Tier].lanes } };
         public const float SpeakerBoost = 1.15f;
 
         /// <summary>The pattern currently heard (null until the tower's first bar starts).</summary>
@@ -73,13 +90,40 @@ namespace MusicTowers
         }
 
         /// <summary>New segment or tier. It takes over on the next bar line, so the loop never breaks mid-bar.</summary>
-        public void SetPattern(SegmentDef segment, int tier, long fromStep)
+        /// <param name="choice">For an upgrade: which of the new tier's options to add (kept for later swaps).</param>
+        public void SetPattern(SegmentDef segment, int tier, long fromStep, int choice = -1)
         {
             Segment = segment;
             Tier = Mathf.Clamp(tier, 1, Mathf.Min(MaxTier, segment.tiers.Length));
-            _pending = _runner.Data.Compile(segment, Tier);
+            if (choice >= 0) _choices[Tier - 1] = choice;
+            _committed = _runner.Data.Compile(segment, Tier, _choices);
+            _pending = _committed;
             _pendingFrom = fromStep;
+            PreviewOption = -1;
             UpdateTierLook();
+        }
+
+        /// <summary>
+        /// Hear an upgrade option in the live mix from the next beat, before paying for it. Sound only: the tower keeps
+        /// firing on its current notes until the upgrade is accepted.
+        /// </summary>
+        public void Preview(int option)
+        {
+            if (Tier >= MaxTierForSegment) return;
+            var choices = (int[])_choices.Clone();
+            choices[Tier] = option;
+            _pending = _runner.Data.Compile(Segment, Tier + 1, choices);
+            _pendingFrom = Math.Max(_runner.NextBeatForChanges(), _activeFrom);
+            PreviewOption = option;
+        }
+
+        /// <summary>Back to the current track from the next beat.</summary>
+        public void EndPreview()
+        {
+            if (PreviewOption < 0) return;
+            _pending = _committed;
+            _pendingFrom = Math.Max(_runner.NextBeatForChanges(), _activeFrom);
+            PreviewOption = -1;
         }
 
         public CompiledPattern PatternAt(long step)
@@ -95,6 +139,8 @@ namespace MusicTowers
 
         public void OnHit(StepHit hit, long step)
         {
+            // While previewing, the preview's extra notes are heard but don't shoot.
+            if (PreviewOption >= 0 && (hit = _committed?.HitAt(step)) == null) return;
             _pulse = hit.Accent ? 1.3f : 1f;
             var mult = DamageMultiplier;
             switch (Instrument)
@@ -188,6 +234,24 @@ namespace MusicTowers
 
         void BuildLook()
         {
+            // Clicks on the tower body select its pad (the pad's own collider is a flat disc under it).
+            var col = gameObject.AddComponent<CapsuleCollider>();
+            col.center = new Vector3(0, 1.5f, 0);
+            col.height = 3f;
+            col.radius = 1f;
+            _mpb = new MaterialPropertyBlock();
+
+            // The Meshy model for the tier, swapped by UpdateTierLook; primitives if the prefabs aren't built yet.
+            if (TowerArt.Load(Instrument, 1) != null)
+            {
+                _usesModels = true;
+                _head = new GameObject("Head").transform;
+                _head.SetParent(transform, false);
+                _head.localPosition = new Vector3(0, 0.12f, 0);
+                _renderers = new Renderer[0];
+                return;
+            }
+
             Look.Shape(PrimitiveType.Cylinder, transform, new Vector3(0, 0.25f, 0), new Vector3(1.3f, 0.25f, 1.3f), new Color(0.22f, 0.2f, 0.24f));
             _head = new GameObject("Head").transform;
             _head.SetParent(transform, false);
@@ -216,19 +280,39 @@ namespace MusicTowers
                     break;
             }
             _renderers = _head.GetComponentsInChildren<Renderer>();
-            _mpb = new MaterialPropertyBlock();
         }
 
         readonly List<GameObject> _tierPips = new();
+        bool _usesModels;
+        int _modelStage = -1;
+        GameObject _model;
+        float _modelHeight = 2f;
+
+        float PipRadius => _usesModels ? 1.35f : 0.75f;
 
         void UpdateTierLook()
         {
+            if (_usesModels && TowerArt.StageForTier(Tier) != _modelStage && TowerArt.Load(Instrument, Tier) is { } prefab)
+            {
+                if (_model) Destroy(_model);
+                _modelStage = TowerArt.StageForTier(Tier);
+                _model = Instantiate(prefab, _head, false);
+                _model.transform.localPosition = Vector3.zero;
+                _model.transform.localRotation = Quaternion.identity;
+                _model.transform.localScale = Vector3.one * ModelScale;
+                _renderers = _model.GetComponentsInChildren<Renderer>();
+                var bounds = new Bounds(transform.position, Vector3.zero);
+                foreach (var r in _renderers) bounds.Encapsulate(r.bounds);
+                _modelHeight = Mathf.Max(1f, bounds.max.y - transform.position.y);
+                _pulse = 1.5f; // a pop when the upgrade lands
+            }
+
             foreach (var p in _tierPips) Destroy(p);
             _tierPips.Clear();
             for (var i = 0; i < Tier; i++)
             {
                 var angle = (i - (Tier - 1) / 2f) * 0.5f;
-                var pos = new Vector3(Mathf.Sin(angle) * 0.75f, 0.52f, -Mathf.Cos(angle) * 0.75f);
+                var pos = new Vector3(Mathf.Sin(angle) * PipRadius, _usesModels ? 0.2f : 0.52f, -Mathf.Cos(angle) * PipRadius);
                 _tierPips.Add(Look.Shape(PrimitiveType.Sphere, transform, pos, Vector3.one * 0.16f, Look.Hex("#fff3b0")));
             }
         }
@@ -237,9 +321,9 @@ namespace MusicTowers
         {
             // Pulse and glow on each hit; a soft green glow while buffed by keys.
             _pulse = Mathf.MoveTowards(_pulse, 0, Time.deltaTime * 6);
-            var s = 1 + 0.18f * _pulse;
-            _head.localScale = new Vector3(s, 1 + 0.25f * _pulse, s);
-            var glow = _color * (_pulse * 1.2f) + (Buffed ? new Color(0.1f, 0.35f, 0.15f) : Color.clear);
+            var s = 1 + (_usesModels ? 0.06f : 0.18f) * _pulse;
+            _head.localScale = new Vector3(s, 1 + (_usesModels ? 0.1f : 0.25f) * _pulse, s);
+            var glow = _color * (_pulse * (_usesModels ? 0.35f : 1.2f)) + (Buffed ? new Color(0.1f, 0.35f, 0.15f) : Color.clear);
             foreach (var r in _renderers)
             {
                 r.GetPropertyBlock(_mpb);
@@ -254,7 +338,7 @@ namespace MusicTowers
             var lr = go.AddComponent<LineRenderer>();
             lr.sharedMaterial = Look.GlowMaterial(_color);
             lr.positionCount = 2;
-            lr.SetPosition(0, transform.position + Vector3.up * 1.2f);
+            lr.SetPosition(0, transform.position + Vector3.up * (_usesModels ? _modelHeight * 0.6f : 1.2f));
             lr.SetPosition(1, to + Vector3.up * 0.4f);
             lr.startWidth = width;
             lr.endWidth = width * 0.6f;

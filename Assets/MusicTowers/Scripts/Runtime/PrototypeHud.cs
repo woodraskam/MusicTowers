@@ -30,6 +30,7 @@ namespace MusicTowers
 
         public void Select(Pad pad)
         {
+            if (_selected != null && _selected != pad && _selected.Tower != null) _selected.Tower.EndPreview();
             _selected = pad;
             _marker.SetActive(pad != null);
             if (pad) _marker.transform.position = pad.transform.position + Vector3.up * 0.04f;
@@ -112,7 +113,7 @@ namespace MusicTowers
         void BuildPanel()
         {
             var x = Screen.width - 336;
-            var inner = Panel(new Rect(x, 16, 320, 420));
+            var inner = Panel(new Rect(x, 16, 320, 520));
             GUILayout.BeginArea(inner);
             var pad = _selected;
             GUILayout.Label($"Pad {pad.Index + 1}{(pad.Def.speaker ? " · speaker stone (+15%)" : "")}", _title);
@@ -144,13 +145,44 @@ namespace MusicTowers
                 if (t.Buffed) GUILayout.Label("Buffed by keys", _small);
 
                 var up = LevelRunner.UpgradeCost(t);
-                if (up >= 0)
+                var options = t.NextOptions;
+                if (up >= 0 && options != null)
                 {
-                    GUI.enabled = _runner.CanAfford(up);
-                    if (GUILayout.Button($"Upgrade to tier {t.Tier + 1} (adds notes)  ·  {up}", _button)) _runner.Upgrade(t);
-                    GUI.enabled = true;
+                    // Pick a combo to hear it in the live mix (sound only), then accept it to buy the tier.
+                    GUILayout.Space(4);
+                    GUILayout.Label($"Upgrade to tier {t.Tier + 1}  ·  {up}", _label);
+                    GUILayout.Label("Pick a combo to add. It plays in the mix from the next beat so you can hear it.", _small);
+                    for (var i = 0; i < options.Length; i++)
+                    {
+                        var on = t.PreviewOption == i;
+                        var picked = GUILayout.Toggle(on, (on ? "> " : "") + options[i].name, _button);
+                        if (picked != on)
+                        {
+                            if (picked) t.Preview(i);
+                            else t.EndPreview();
+                        }
+                    }
+                    if (t.PreviewOption >= 0)
+                    {
+                        var o = options[t.PreviewOption];
+                        GUILayout.Label(o.description, _small);
+                        GUILayout.BeginHorizontal();
+                        GUI.enabled = _runner.CanAfford(up);
+                        if (GUILayout.Button($"Accept {o.name}  ·  {up}", _button)) _runner.Upgrade(t, t.PreviewOption);
+                        GUI.enabled = true;
+                        if (GUILayout.Button("Cancel", _button, GUILayout.Width(70))) t.EndPreview();
+                        GUILayout.EndHorizontal();
+                        if (!_runner.CanAfford(up)) GUILayout.Label($"Need {up - _runner.Groove} more Groove.", _small);
+                    }
                 }
                 else GUILayout.Label("Max tier", _small);
+
+                // The combos picked so far.
+                for (var tier = 2; tier <= t.Tier; tier++)
+                {
+                    var name = t.Segment.tiers[tier - 1].OptionName(t.Choices[tier - 1]);
+                    if (!string.IsNullOrEmpty(name)) GUILayout.Label($"Tier {tier}: {name}", _small);
+                }
 
                 GUILayout.Space(6);
                 GUILayout.Label(_runner.CanSwap ? $"Swap segment (keeps tier)  ·  {_runner.Data.Level.swapFee}" : "Swap segments during build breaks", _small);
@@ -158,7 +190,11 @@ namespace MusicTowers
                 {
                     if (seg == t.Segment) continue;
                     GUI.enabled = _runner.CanSwap && _runner.CanAfford(_runner.Data.Level.swapFee);
-                    if (GUILayout.Button("Swap to " + seg.name, _button)) _runner.Swap(t, seg);
+                    if (GUILayout.Button("Swap to " + seg.name, _button))
+                    {
+                        t.EndPreview();
+                        _runner.Swap(t, seg);
+                    }
                     GUI.enabled = true;
                 }
             }

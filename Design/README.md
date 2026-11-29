@@ -9,7 +9,7 @@ press Play); player builds get a copy in StreamingAssets made just before the bu
 | `Instruments.json` | Each instrument's samples, whether it is pitched, and its register |
 | `Segments/<world>.segments.json` | Every segment a tower can play in that world |
 | `Levels/<id>.level.json` | Tempo, key, path, pads, waves, money and lives for one level |
-| `Enemies.json` | Enemy stats and which Woodana art each one uses |
+| `Enemies.json` | Enemy stats, which Woodana art each one uses and how tall it is drawn (`height` in metres, then `scale`) |
 | `Art/` | Concept images from `Tools/Art/` (LFS) |
 
 ## Time
@@ -33,6 +33,9 @@ bar lines. The song starts at step 0 and loops every placed segment from there, 
 
 - `steps` is one character per 16th, `bars * 16` long. Spaces and `|` are ignored, so group by beat and bar.
   `x` hit, `X` accent (louder, and towers hit harder), `-` hold the previous note, `.` rest.
+- **Upgrade tiers offer combos.** Tier 1 has `lanes`. Tiers 2 and 3 have `options` instead: three named combos
+  (`{ "name", "description", "lanes" }`) the player previews in the live mix and picks one of. The pick is stored
+  per tier, so tier 3's combo plays on top of whichever tier 2 combo was chosen; every combination stays in key.
 - **Tiers are cumulative.** Tier 2 plays tier 1's lanes plus its own, so an upgrade only ever adds notes. Tier 1's
   price is the segment's `cost`; each later tier has its own `cost`. Three tiers per segment.
 - **Pitched lanes use scale degrees**, never note names: `degree` 0 is the key root, 2 the third, 4 the fifth,

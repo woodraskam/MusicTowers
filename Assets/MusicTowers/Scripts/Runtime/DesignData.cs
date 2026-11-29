@@ -48,8 +48,8 @@ namespace MusicTowers
             return d;
         }
 
-        public CompiledPattern Compile(SegmentDef segment, int tier) =>
-            PatternCompiler.Compile(segment, tier, Instruments[segment.Instrument], Level.key, Level.scale);
+        public CompiledPattern Compile(SegmentDef segment, int tier, IReadOnlyList<int> choices = null) =>
+            PatternCompiler.Compile(segment, tier, Instruments[segment.Instrument], Level.key, Level.scale, choices);
 
         static T Read<T>(string relative)
         {
