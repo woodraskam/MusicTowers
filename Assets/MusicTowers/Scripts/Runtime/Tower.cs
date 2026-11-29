@@ -78,7 +78,7 @@ namespace MusicTowers
             };
             name = $"{Instrument} tower";
             BuildLook();
-            var from = runner.NextBarForChanges();
+            var from = runner.NextBeatForChanges();
             _activeFrom = from;
             SetPattern(segment, 1, from);
             runner.Conductor.Register(this);
@@ -89,7 +89,7 @@ namespace MusicTowers
             if (_runner && _runner.Conductor) _runner.Conductor.Unregister(this);
         }
 
-        /// <summary>New segment or tier. It takes over on the next bar line, so the loop never breaks mid-bar.</summary>
+        /// <summary>New segment or tier from <paramref name="fromStep"/> (a beat line); loops stay aligned to the song.</summary>
         /// <param name="choice">For an upgrade: which of the new tier's options to add (kept for later swaps).</param>
         public void SetPattern(SegmentDef segment, int tier, long fromStep, int choice = -1)
         {

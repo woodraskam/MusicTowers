@@ -179,6 +179,10 @@ namespace MusicTowers
         public string scale = "minor";
         public string segments = "";
         public int startGroove = 250;
+        /// <summary>Groove earned on every bar line while the song plays, so the player can keep adding to the track.</summary>
+        public int groovePerBar;
+        /// <summary>Extra Groove per bar for each tower playing: a fuller song pays more.</summary>
+        public int groovePerTowerBar;
         public int fans = 20;
         public int fansHard = 10;
         /// <summary>Bars of build time before wave 1 and between waves (the song keeps looping through them).</summary>
