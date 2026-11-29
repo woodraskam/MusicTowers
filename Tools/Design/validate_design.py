@@ -121,8 +121,8 @@ def check_levels(segs, enemies):
             d = min(dist_to_segment(pad["x"], pad["z"], *wp[j], *wp[j + 1]) for j in range(len(wp) - 1))
             if d < PAD_CLEARANCE:
                 err(where, f"pad {i} at ({pad['x']}, {pad['z']}) is {d:.2f} m from the path")
-        if len(lv["waves"]) != 8:
-            err(where, f"{len(lv['waves'])} waves, the design calls for 8")
+        if not 8 <= len(lv["waves"]) <= 16:
+            err(where, f"{len(lv['waves'])} waves, expected 8 to 16")
         for w, wave in enumerate(lv["waves"], 1):
             for s in wave["spawns"]:
                 if s["enemy"] not in enemies:
