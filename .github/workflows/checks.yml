@@ -1,0 +1,39 @@
+name: Checks
+
+# Cheap checks on every pull request (and pushes to main) that touch the game data or the beat core: the
+# Design/ validator and the engine-free core tests under plain .NET. About a minute on a Linux runner, no Unity
+# licence needed. Unity builds stay in build.yml (tags and manual runs only).
+on:
+  pull_request:
+    paths:
+      - 'Design/**'
+      - 'Assets/MusicTowers/Scripts/Core/**'
+      - 'Assets/MusicTowers/Tests/EditMode/BeatCoreTests.cs'
+      - 'Tools/Design/**'
+      - 'Tools/CoreTests/**'
+      - '.github/workflows/checks.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'Design/**'
+      - 'Assets/MusicTowers/Scripts/Core/**'
+      - 'Tools/CoreTests/**'
+  workflow_dispatch:
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  design-and-core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4 # no LFS: nothing here needs models or textures
+      - name: Validate Design/
+        run: python3 Tools/Design/validate_design.py
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Beat core tests
+        run: dotnet test Tools/CoreTests --logger "console;verbosity=normal"

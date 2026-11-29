@@ -1,0 +1,72 @@
+{
+  "id": "rock_01",
+  "name": "Garage Gig",
+  "world": "rock",
+  "bpm": 112,
+  "key": "E",
+  "scale": "minor",
+  "segments": "rock",
+  "startGroove": 260,
+  "fans": 20,
+  "fansHard": 10,
+  "breakBars": 6,
+  "swapFee": 25,
+  "path": [
+    -20, 10,
+     -6, 10,
+     -6, -2,
+    -14, -2,
+    -14, -10,
+      4, -10,
+      4, 4,
+     12, 4,
+     12, -6,
+     19, -6
+  ],
+  "pads": [
+    { "x": -12,   "z": 12.5 },
+    { "x": -8.5,  "z": 6 },
+    { "x": -3.5,  "z": 4 },
+    { "x": -10,   "z": 0.5, "speaker": true },
+    { "x": -16.5, "z": -6 },
+    { "x": -11,   "z": -7.5 },
+    { "x": -4,    "z": -12.5 },
+    { "x": 1.5,   "z": -7, "speaker": true },
+    { "x": 6.5,   "z": -2 },
+    { "x": 1.5,   "z": 1 },
+    { "x": 8,     "z": 6.5 },
+    { "x": 9.5,   "z": 0, "speaker": true },
+    { "x": 14.5,  "z": -1 },
+    { "x": 15,    "z": -8.5 }
+  ],
+  "waves": [
+    { "bars": 16, "spawns": [ { "enemy": "shardling", "count": 8, "bar": 0, "every": 8 } ] },
+    { "bars": 16, "spawns": [ { "enemy": "shardling", "count": 14, "bar": 0, "every": 6 } ] },
+    { "bars": 16, "spawns": [
+      { "enemy": "shardling", "count": 10, "bar": 0, "every": 8 },
+      { "enemy": "hushbell", "count": 4, "bar": 4, "every": 16 }
+    ] },
+    { "bars": 16, "spawns": [
+      { "enemy": "runestone_ram", "count": 3, "bar": 0, "every": 32 },
+      { "enemy": "shardling", "count": 12, "bar": 2, "every": 6 }
+    ] },
+    { "bars": 16, "spawns": [
+      { "enemy": "hushbell", "count": 8, "bar": 0, "every": 12 },
+      { "enemy": "shardling", "count": 16, "bar": 6, "every": 4 }
+    ] },
+    { "bars": 16, "spawns": [
+      { "enemy": "runestone_ram", "count": 5, "bar": 0, "every": 24 },
+      { "enemy": "hushbell", "count": 6, "bar": 4, "every": 16 }
+    ] },
+    { "bars": 16, "spawns": [
+      { "enemy": "shardling", "count": 24, "bar": 0, "every": 4 },
+      { "enemy": "runestone_ram", "count": 4, "bar": 6, "every": 24 },
+      { "enemy": "hushbell", "count": 6, "bar": 2, "every": 16 }
+    ] },
+    { "bars": 16, "spawns": [
+      { "enemy": "ram_boss", "count": 1, "bar": 0, "every": 1 },
+      { "enemy": "shardling", "count": 16, "bar": 4, "every": 8 },
+      { "enemy": "hushbell", "count": 6, "bar": 8, "every": 8 }
+    ] }
+  ]
+}

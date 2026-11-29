@@ -161,3 +161,4 @@ crashlytics-build.properties
 # Plain .NET runner for the beat core tests
 Tools/CoreTests/bin/
 Tools/CoreTests/obj/
+!Tools/CoreTests/CoreTests.csproj

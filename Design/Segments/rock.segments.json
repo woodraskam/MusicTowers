@@ -1,0 +1,140 @@
+{
+  "segments": [
+    {
+      "id": "drums_backbeat", "name": "Backbeat", "instrument": "Drums", "bars": 1, "cost": 100,
+      "description": "Kick on 1 and 3, snare on 2 and 4. Steady single-target hits.",
+      "tiers": [
+        { "lanes": [
+          { "sample": "kick",  "steps": "x... .... x... ...." },
+          { "sample": "snare", "steps": ".... X... .... X..." }
+        ] },
+        { "cost": 80, "lanes": [
+          { "sample": "hat", "steps": "x.x. x.x. x.x. x.x.", "velocity": 0.45 }
+        ] },
+        { "cost": 140, "lanes": [
+          { "sample": "kick", "steps": ".... .... ..x. ...." },
+          { "sample": "hat",  "steps": ".... .... .... ...x", "velocity": 0.35 }
+        ] }
+      ]
+    },
+    {
+      "id": "drums_gallop", "name": "Gallop", "instrument": "Drums", "bars": 2, "cost": 100,
+      "description": "Galloping double kicks with a tom fill at the end of the phrase.",
+      "tiers": [
+        { "lanes": [
+          { "sample": "kick",  "steps": "x.xx .... x.xx .... | x.xx .... x.xx ...." },
+          { "sample": "snare", "steps": ".... X... .... X... | .... X... .... X..." }
+        ] },
+        { "cost": 80, "lanes": [
+          { "sample": "hat", "steps": "..x. ..x. ..x. ..x. | ..x. ..x. ..x. ....", "velocity": 0.45 }
+        ] },
+        { "cost": 140, "lanes": [
+          { "sample": "crash", "steps": "X... .... .... .... | .... .... .... ....", "velocity": 0.6 },
+          { "sample": "tom",   "steps": ".... .... .... .... | .... .... .... xxxx" }
+        ] }
+      ]
+    },
+    {
+      "id": "bass_root_pump", "name": "Root Pump", "instrument": "Bass", "bars": 1, "cost": 120,
+      "description": "Driving 8th notes on the root. Splash damage and a short slow on every note.",
+      "tiers": [
+        { "lanes": [ { "sample": "bass", "degree": 0, "steps": "x.x. x.x. x.x. x.x." } ] },
+        { "cost": 80, "lanes": [ { "sample": "bass", "degree": 0, "octave": 1, "steps": "...x .... ...x ....", "velocity": 0.6 } ] },
+        { "cost": 140, "lanes": [ { "sample": "bass", "degree": -1, "steps": ".... .... .... ...x" } ] }
+      ]
+    },
+    {
+      "id": "bass_walk_up", "name": "Walk Up", "instrument": "Bass", "bars": 2, "cost": 120,
+      "description": "Long root notes that walk from the i to the VI. Fewer, heavier splashes.",
+      "tiers": [
+        { "lanes": [
+          { "sample": "bass", "degree": 0, "steps": "x--- --.. x--- --.. | .... .... .... ...." },
+          { "sample": "bass", "degree": 5, "steps": ".... .... .... .... | x--- --.. x--- --.." }
+        ] },
+        { "cost": 80, "lanes": [
+          { "sample": "bass", "degree": 2, "steps": ".... ..x. .... ..x. | .... .... .... ...." },
+          { "sample": "bass", "degree": 4, "steps": ".... .... .... .... | .... ..x. .... ..x." }
+        ] },
+        { "cost": 140, "lanes": [
+          { "sample": "bass", "degree": 3, "steps": ".... .... .... ...x | .... .... .... ...." },
+          { "sample": "bass", "degree": 6, "steps": ".... .... .... .... | .... .... .... ...x" }
+        ] }
+      ]
+    },
+    {
+      "id": "guitar_power_chords", "name": "Power Chords", "instrument": "Guitar", "bars": 2, "cost": 150,
+      "description": "Big held power chords, i then VI. Each chord is a burst that hits several enemies.",
+      "tiers": [
+        { "lanes": [
+          { "sample": "guitar", "degree": 0, "steps": "X--- ---- .... .... | .... .... .... ...." },
+          { "sample": "guitar", "degree": 4, "steps": "X--- ---- .... .... | .... .... .... ...." },
+          { "sample": "guitar", "degree": 7, "steps": "X--- ---- .... .... | .... .... .... ...." },
+          { "sample": "guitar", "degree": -2, "steps": ".... .... .... .... | X--- ---- .... ...." },
+          { "sample": "guitar", "degree": 2, "steps": ".... .... .... .... | X--- ---- .... ...." },
+          { "sample": "guitar", "degree": 5, "steps": ".... .... .... .... | X--- ---- .... ...." }
+        ] },
+        { "cost": 80, "lanes": [
+          { "sample": "guitar", "degree": 0, "steps": ".... .... x.x. x... | .... .... .... ....", "velocity": 0.6 },
+          { "sample": "guitar", "degree": -2, "steps": ".... .... .... .... | .... .... x.x. x.x.", "velocity": 0.6 }
+        ] },
+        { "cost": 140, "lanes": [
+          { "sample": "guitar", "degree": -1, "steps": ".... .... .... ..X- | .... .... .... ...." },
+          { "sample": "guitar", "degree": 3, "steps": ".... .... .... ..X- | .... .... .... ...." },
+          { "sample": "guitar", "degree": 6, "steps": ".... .... .... ..X- | .... .... .... ...." }
+        ] }
+      ]
+    },
+    {
+      "id": "guitar_chug_riff", "name": "Chug Riff", "instrument": "Guitar", "bars": 1, "cost": 150,
+      "description": "Palm-muted 16th chugs between chord stabs. Lots of small hits, bursts on the stabs.",
+      "tiers": [
+        { "lanes": [ { "sample": "guitar", "degree": 0, "steps": ".x.x .x.x .x.x .x.x", "velocity": 0.5 } ] },
+        { "cost": 80, "lanes": [
+          { "sample": "guitar", "degree": 0, "steps": "X... .... X... ...." },
+          { "sample": "guitar", "degree": 4, "steps": "X... .... X... ...." },
+          { "sample": "guitar", "degree": 7, "steps": "X... .... X... ...." }
+        ] },
+        { "cost": 140, "lanes": [
+          { "sample": "guitar", "degree": 3, "steps": ".... X-.. .... X-.." },
+          { "sample": "guitar", "degree": 7, "steps": ".... X-.. .... X-.." },
+          { "sample": "guitar", "degree": 10, "steps": ".... X-.. .... X-.." }
+        ] }
+      ]
+    },
+    {
+      "id": "keys_pad_chords", "name": "Pad Chords", "instrument": "Keys", "bars": 2, "cost": 130,
+      "description": "Held triads, i then VI. Each chord buffs nearby towers for as long as it rings.",
+      "tiers": [
+        { "lanes": [
+          { "sample": "keys", "degree": 0, "steps": "x--- ---- ---- ---- | .... .... .... ...." },
+          { "sample": "keys", "degree": 2, "steps": "x--- ---- ---- ---- | .... .... .... ...." },
+          { "sample": "keys", "degree": 4, "steps": "x--- ---- ---- ---- | .... .... .... ...." },
+          { "sample": "keys", "degree": -2, "steps": ".... .... .... .... | x--- ---- ---- ----" },
+          { "sample": "keys", "degree": 0, "steps": ".... .... .... .... | x--- ---- ---- ----" },
+          { "sample": "keys", "degree": 2, "steps": ".... .... .... .... | x--- ---- ---- ----" }
+        ] },
+        { "cost": 80, "lanes": [
+          { "sample": "keys", "degree": 7, "steps": "..x. ..x. ..x. ..x. | .... .... .... ....", "velocity": 0.5 },
+          { "sample": "keys", "degree": 5, "steps": ".... .... .... .... | ..x. ..x. ..x. ..x.", "velocity": 0.5 }
+        ] },
+        { "cost": 140, "lanes": [
+          { "sample": "keys", "degree": 9, "steps": ".... ..x. .... ..x. | .... .... .... ....", "velocity": 0.5 },
+          { "sample": "keys", "degree": 7, "steps": ".... .... .... .... | .... ..x. .... ..x.", "velocity": 0.5 }
+        ] }
+      ]
+    },
+    {
+      "id": "keys_offbeat_stabs", "name": "Offbeat Stabs", "instrument": "Keys", "bars": 1, "cost": 130,
+      "description": "Short chord stabs on the 'and' of each beat: frequent, short buffs.",
+      "tiers": [
+        { "lanes": [
+          { "sample": "keys", "degree": 0, "steps": "..x. ..x. ..x. ..x." },
+          { "sample": "keys", "degree": 2, "steps": "..x. ..x. ..x. ..x." },
+          { "sample": "keys", "degree": 4, "steps": "..x. ..x. ..x. ..x." }
+        ] },
+        { "cost": 80, "lanes": [ { "sample": "keys", "degree": 7, "steps": "X... .... .... ...." } ] },
+        { "cost": 140, "lanes": [ { "sample": "keys", "degree": 9, "steps": ".... ...x .... ...x", "velocity": 0.5 } ] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+name: Build
+
+# Builds run only for releases (v* tags) and by hand from the Actions tab: Windows
+# only unless "Also build macOS" is ticked. The Unity builds, the Windows zip and the
+# release run on the self-hosted runner on the home server (label `unity`), which
+# costs no Actions minutes. Only the Mac signing job still uses a GitHub runner,
+# because codesign and hdiutil need macOS (its minutes cost 10x).
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      include_mac:
+        description: Also build macOS (macOS runner minutes cost 10x)
+        type: boolean
+        default: false
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  BUILD_NAME: MusicTowers
+
+jobs:
+  # Unity builds both players on Linux with game-ci's Docker images (Mono backend),
+  # on the home server. It also runs the live Minecraft stack, so the Unity container
+  # gets 4 of its 8 threads and 8 GB, and the runner takes one job at a time.
+  unity:
+    name: Unity ${{ matrix.targetPlatform }}
+    runs-on: [self-hosted, unity]
+    timeout-minutes: 90 # the home server's CPU is capped at 3.4 GHz and shared
+    strategy:
+      fail-fast: false
+      matrix:
+        # Both players on a tag push; Windows only on a manual run unless macOS is asked for.
+        targetPlatform: ${{ fromJSON((github.event_name == 'push' || inputs.include_mac) && '["StandaloneWindows64","StandaloneOSX"]' || '["StandaloneWindows64"]') }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # game-ci's semantic versioning reads tags and history
+          lfs: true
+
+      # Library/ lives on the server between runs, one per platform. checkout's clean
+      # removes ignored folders, so it is moved out of the workspace after each build
+      # and back in before the next one. The workspace also keeps .git/lfs, so only
+      # new LFS objects are downloaded.
+      - name: Restore Library
+        run: |
+          src="$HOME/musictowers-cache/Library-${{ matrix.targetPlatform }}"
+          if [ -d "$src" ]; then rm -rf Library && mv "$src" Library; fi
+
+      - uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: ${{ matrix.targetPlatform }}
+          buildName: ${{ env.BUILD_NAME }}
+          runAsHostUser: true # files stay owned by the runner's user, not root
+          dockerCpuLimit: 4
+          dockerMemoryLimit: 8g
+
+      - name: Keep Library
+        if: always()
+        run: |
+          mkdir -p "$HOME/musictowers-cache"
+          dst="$HOME/musictowers-cache/Library-${{ matrix.targetPlatform }}"
+          if [ -d Library ]; then rm -rf "$dst" && mv Library "$dst"; fi
+
+      # Upload as a tarball: artifacts drop Unix permissions, which breaks the .app.
+      - name: Pack build
+        run: tar -C build/${{ matrix.targetPlatform }} -czf ${{ matrix.targetPlatform }}.tar.gz .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unity-${{ matrix.targetPlatform }}
+          path: ${{ matrix.targetPlatform }}.tar.gz
+          if-no-files-found: error
+          retention-days: 3
+
+      # The workspace persists on the server; drop this run's player and tarball.
+      - name: Clean up
+        if: always()
+        run: rm -rf build ${{ matrix.targetPlatform }}.tar.gz
+
+  windows:
+    needs: unity
+    runs-on: [self-hosted, unity]
+    timeout-minutes: 15
+    permissions:
+      actions: write # delete the intermediate build artifact
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: unity-StandaloneWindows64
+      - name: Zip the player
+        run: |
+          rm -rf MusicTowers-Windows MusicTowers-Windows.zip # the workspace persists between runs
+          mkdir MusicTowers-Windows
+          tar -xzf StandaloneWindows64.tar.gz -C MusicTowers-Windows
+          # Debug symbols folder is not needed to play
+          rm -rf MusicTowers-Windows/*_BurstDebugInformation_DoNotShip MusicTowers-Windows/*_BackUpThisFolder_ButDontShipItWithYourGame
+          (cd MusicTowers-Windows && zip -qr ../MusicTowers-Windows.zip .)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MusicTowers-Windows
+          path: MusicTowers-Windows.zip
+          if-no-files-found: error
+          retention-days: 7 # releases keep their own copy; this only holds manual runs
+      # Only the packaged player should be left on the run.
+      - uses: geekyeggo/delete-artifact@v5
+        with:
+          name: unity-StandaloneWindows64
+
+  mac:
+    if: github.event_name == 'push' || inputs.include_mac
+    needs: unity
+    runs-on: macos-latest # Apple Silicon runner
+    timeout-minutes: 15
+    permissions:
+      actions: write # delete the intermediate build artifact
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: unity-StandaloneOSX
+      - name: Ad-hoc sign the app
+        run: |
+          set -euo pipefail
+          mkdir out
+          tar -xzf StandaloneOSX.tar.gz -C out
+          app="out/${BUILD_NAME}.app"
+          xattr -cr "$app"
+          codesign --force --deep --sign - "$app"
+          codesign --verify --deep --strict --verbose=2 "$app"
+          codesign -dv "$app" 2>&1 | grep -E 'Signature=adhoc|Identifier'
+          lipo -archs "$app/Contents/MacOS/"* || true
+      - name: Make the dmg
+        run: |
+          set -euo pipefail
+          hdiutil create -volname "Music Towers" -srcfolder "out/${BUILD_NAME}.app" -ov -format UDZO MusicTowers-macOS.dmg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MusicTowers-macOS
+          path: MusicTowers-macOS.dmg
+          if-no-files-found: error
+          retention-days: 7 # releases keep their own copy; this only holds manual runs
+      # Only the packaged player should be left on the run.
+      - uses: geekyeggo/delete-artifact@v5
+        with:
+          name: unity-StandaloneOSX
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, mac]
+    runs-on: [self-hosted, unity]
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Clear old downloads # the workspace persists between runs
+        run: rm -f MusicTowers-*.zip MusicTowers-*.dmg
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: MusicTowers-*
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            MusicTowers-Windows.zip
+            MusicTowers-macOS.dmg
+          generate_release_notes: true
+          body: |
+            **Windows:** unzip and run `MusicTowers.exe`. If SmartScreen warns, click **More info → Run anyway**.
+
+            **macOS:** the app is ad-hoc signed, not notarized. Open the dmg, drag **MusicTowers** to Applications and open it. When macOS says it can't verify the developer, click **Done**, then go to **System Settings → Privacy & Security** and click **Open Anyway** (macOS 14 and earlier: right-click the app → **Open**). If it says the app is damaged, run `xattr -cr /Applications/MusicTowers.app` in Terminal.

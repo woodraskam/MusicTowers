@@ -1,0 +1,24 @@
+<!--
+  Runs the engine-free beat core (Assets/MusicTowers/Scripts/Core) and its tests with plain .NET, no Unity needed:
+    dotnet test Tools/CoreTests
+  CI runs this on every pull request. In Unity the same tests run in the Test Runner (EditMode).
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <IsPackable>false</IsPackable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Assets/MusicTowers/Scripts/Core/**/*.cs" />
+    <Compile Include="../../Assets/MusicTowers/Tests/EditMode/BeatCoreTests.cs" />
+    <Compile Include="DesignFileTests.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.5.0" />
+  </ItemGroup>
+</Project>
