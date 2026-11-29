@@ -12,7 +12,7 @@ models, textures, audio and fonts are stored in LFS (see `.gitattributes`).
 Open `Assets/Scenes/Prototype.unity` and press Play. The scene holds a single `PrototypeBootstrap`, which builds the
 whole level from `Design/Levels/rock_01.level.json`: path, pads, speaker stones, mosh pit, camera and HUD.
 
-- Click a pad to place a tower. It joins the song on the next bar line.
+- Click a pad to place a tower. It joins the song on the next beat.
 - Click a tower (or its pad) to upgrade it. Each upgrade offers three combos to add to the tower's track: click one
   to hear it in the live mix from the next beat (sound only, it doesn't shoot yet), then **Accept** to buy it or
   **Cancel**. During a build break you can also swap the tower's segment.
@@ -76,7 +76,7 @@ Builds\Windows\MusicTowers.exe -autoplay -autoplay-shots shots -logFile autoplay
    hit, the tower fires: drums hit one enemy, bass splashes and slows, guitar chords burst at one target per
    note, keys buff nearby towers while the chord rings. Sound and gameplay come from one pattern, so they agree.
 4. **Song structure.** Waves start on bar lines and last a fixed number of bars; build breaks are bars of the same
-   loop. New towers, upgrades and swaps take over on the next bar line.
+   loop. New towers, upgrades and swaps take over on the next beat (loops index the song step, so they stay in time).
 
 ## Tests
 

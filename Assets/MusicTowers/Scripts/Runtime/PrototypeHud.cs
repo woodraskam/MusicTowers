@@ -18,7 +18,7 @@ namespace MusicTowers
         readonly List<Rect> _blocking = new();
         GUIStyle _box, _label, _title, _small, _button;
         Texture2D _white;
-        const int BarSteps = 32;
+        const int BarSteps = 64;
 
         public void Init(LevelRunner runner)
         {
@@ -120,7 +120,7 @@ namespace MusicTowers
 
             if (pad.Tower == null)
             {
-                GUILayout.Label("Pick a track to play here. It joins the song on the next bar.", _small);
+                GUILayout.Label("Pick a track to play here. It joins the song on the next beat.", _small);
                 foreach (var pair in _runner.Data.SegmentsByInstrument)
                 {
                     if (pair.Key == Instrument.Synth) continue; // unlocked later in the campaign

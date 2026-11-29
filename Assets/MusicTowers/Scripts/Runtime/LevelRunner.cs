@@ -79,6 +79,10 @@ namespace MusicTowers
         {
             if (State == LevelState.Lost || State == LevelState.Won) return;
 
+            // The song pays as it plays: Groove on every bar line, more for every tower in the band.
+            if (step > 0 && BeatClock.IsBar(step))
+                Groove += Data.Level.groovePerBar + Data.Level.groovePerTowerBar * Towers.Count;
+
             if (State == LevelState.Build && WaveIndex < WaveCount && step >= NextWaveStep)
                 StartWave(step);
 
@@ -215,7 +219,7 @@ namespace MusicTowers
 
         /// <summary>
         /// Buy the next tier with one of its combos. A previewed option is already in the mix, so it stays from the next
-        /// beat; otherwise the upgrade joins on the next bar line.
+        /// beat, like a new tower or a swap. Loops index the song step, so joining mid-loop stays in time.
         /// </summary>
         public bool Upgrade(Tower t, int option = 0)
         {
@@ -223,8 +227,7 @@ namespace MusicTowers
             if (cost < 0 || !CanAfford(cost)) return false;
             Groove -= cost;
             t.Spent += cost;
-            var from = t.PreviewOption == option ? NextBeatForChanges() : NextBarForChanges();
-            t.SetPattern(t.Segment, t.Tier + 1, from, option);
+            t.SetPattern(t.Segment, t.Tier + 1, NextBeatForChanges(), option);
             return true;
         }
 
@@ -234,7 +237,7 @@ namespace MusicTowers
             if (!CanSwap || segment == t.Segment || segment.Instrument != t.Instrument || !CanAfford(Data.Level.swapFee)) return false;
             Groove -= Data.Level.swapFee;
             t.Spent += Data.Level.swapFee;
-            t.SetPattern(segment, t.Tier, NextBarForChanges());
+            t.SetPattern(segment, t.Tier, NextBeatForChanges());
             return true;
         }
 

@@ -61,6 +61,7 @@ recording exists in `Assets/MusicTowers/Resources/Samples/<Instrument>/<sample>`
 | `bpm`, `key`, `scale` | Fixed tempo and key for the whole level. Scales: major, minor, dorian, mixolydian, minor/major pentatonic |
 | `segments` | Which `Segments/<name>.segments.json` the level offers |
 | `startGroove` | Groove (in-level money) at the start; kills pay more |
+| `groovePerBar`, `groovePerTowerBar` | Groove paid on every bar line while the song plays, plus this much per tower, so building never stalls |
 | `fans`, `fansHard` | Lives: fans in the mosh pit on Normal and Hard |
 | `breakBars` | Bars of build break before wave 1 and between waves. The player can start the next wave early |
 | `swapFee` | Groove to swap a tower's segment (build breaks only; the tier is kept) |
