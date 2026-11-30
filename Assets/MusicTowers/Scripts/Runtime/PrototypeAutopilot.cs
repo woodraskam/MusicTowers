@@ -92,7 +92,7 @@ namespace MusicTowers
         System.Collections.IEnumerator PreviewThenAccept(Tower t, int option)
         {
             _previewing = true;
-            var hud = GetComponent<PrototypeHud>();
+            var hud = GetComponent<RuneHud>();
             if (hud) hud.Select(t.Pad);
             t.Preview(option);
             yield return new WaitForSeconds(1.5f);
