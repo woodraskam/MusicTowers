@@ -73,11 +73,31 @@ namespace MusicTowers
             if (!_runner.CanAfford(segment.cost)) return false;
             var pad = _runner.Pads.Where(p => p.Tower == null)
                 .OrderBy(p => DistanceToPath(p.transform.position)).FirstOrDefault();
-            if (pad == null || _runner.Place(pad, segment) == null) return false;
-            Debug.Log($"[Autopilot] placed {instrument}: {segment.name}");
-            _placed++;
+            if (pad == null) return false;
+            if (_previewing) return true;
+            StartCoroutine(PreviewThenPlace(pad, instrument, _placed / Band.Length % segments.Count, segment));
             return true;
         }
+
+        // Like a player: pick a track card (it plays in the mix), listen for a moment, then build it.
+        System.Collections.IEnumerator PreviewThenPlace(Pad pad, Instrument instrument, int card, SegmentDef segment)
+        {
+            _previewing = true;
+            var hud = GetComponent<RuneHud>();
+            if (hud) hud.PickBuild(pad, instrument, card);
+            yield return new WaitForSeconds(1.5f);
+            if (_buildShots++ < 1) Shot($"build_preview_{instrument}");
+            yield return new WaitForSeconds(0.5f);
+            if (_runner.Place(pad, segment) != null)
+            {
+                Debug.Log($"[Autopilot] placed {instrument}: {segment.name}");
+                _placed++;
+            }
+            if (hud) hud.Select(null);
+            _previewing = false;
+        }
+
+        int _buildShots;
 
         bool TryUpgrade()
         {

@@ -203,6 +203,44 @@ namespace MusicTowers
 
         public bool CanAfford(int cost) => Groove >= cost;
 
+        // ------------------------------------------------------------------ build preview
+
+        BuildPreviewPlayer _buildPreview;
+
+        /// <summary>
+        /// Plays a segment's first tier in the live mix from the next beat, sound only, so the player hears a new tower
+        /// before buying it. Pass null to stop. Placing a tower stops it too (the tower itself then joins on the next beat).
+        /// </summary>
+        public void PreviewBuild(SegmentDef segment)
+        {
+            if (segment == _buildPreview?.Segment) return;
+            if (_buildPreview != null) Conductor.Unregister(_buildPreview);
+            _buildPreview = null;
+            if (segment == null || State is LevelState.Won or LevelState.Lost) return;
+            _buildPreview = new BuildPreviewPlayer(segment, Data.Compile(segment, 1), NextBeatForChanges());
+            Conductor.Register(_buildPreview);
+            Debug.Log($"[MusicTowers] Build preview: {segment.Instrument} {segment.name} from step {_buildPreview.From}");
+        }
+
+        sealed class BuildPreviewPlayer : IBeatPlayer
+        {
+            public readonly SegmentDef Segment;
+            readonly CompiledPattern _pattern;
+            readonly long _from;
+            public long From => _from;
+
+            public BuildPreviewPlayer(SegmentDef segment, CompiledPattern pattern, long from)
+            {
+                Segment = segment;
+                _pattern = pattern;
+                _from = from;
+            }
+
+            public Instrument Instrument => Segment.Instrument;
+            public CompiledPattern PatternAt(long step) => step >= _from ? _pattern : null;
+            public void OnHit(StepHit hit, long step) { } // heard, never fired
+        }
+
         // ------------------------------------------------------------------ variety
 
         /// <summary>This play's randomness: the chord progression, build offers and upgrade combos. <c>-seed N</c> repeats a play.</summary>
@@ -238,6 +276,7 @@ namespace MusicTowers
         public Tower Place(Pad pad, SegmentDef segment)
         {
             if (pad.Tower != null || !CanAfford(segment.cost) || State is LevelState.Lost or LevelState.Won) return null;
+            PreviewBuild(null);
             Groove -= segment.cost;
             var go = new GameObject("Tower");
             go.transform.position = pad.transform.position;
