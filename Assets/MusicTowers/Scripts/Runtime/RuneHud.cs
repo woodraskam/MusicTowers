@@ -286,13 +286,13 @@ namespace MusicTowers
             {
                 Title(inner, $"BUILD ON PAD {pad.Index + 1}");
                 Text(new Rect(inner.x, inner.y + 46, inner.width, 60),
-                    "Pick a tower from the palette on the left. It joins the song on the next bar." + speaker, _body, Parchment, TextAnchor.UpperCenter);
+                    "Pick a tower from the palette on the left. It joins the song on the next beat." + speaker, _body, Parchment, TextAnchor.UpperCenter);
                 if (Button(new Rect(inner.center.x - 85, inner.yMax - 62, 170, 56), "btn_cancel", true, label: "CLOSE")) Select(null);
                 return;
             }
 
             var inst = _building.Value;
-            var segs = _runner.Data.SegmentsByInstrument[inst];
+            var segs = _runner.BuildOffer(inst);
             Title(inner, $"BUILD: {inst.ToString().ToUpperInvariant()}");
             Text(new Rect(inner.x, inner.y + 38, inner.width, 26), "Pick a track to play here" + speaker, _small, Parchment, TextAnchor.UpperCenter);
             var names = new string[segs.Count];
@@ -362,7 +362,7 @@ namespace MusicTowers
             }
 
             // Swapping the segment keeps the tier; only during build breaks.
-            var others = _runner.Data.SegmentsByInstrument[t.Instrument];
+            var others = _runner.BuildOffer(t.Instrument);
             var fee = _runner.Data.Level.swapFee;
             var x = inner.x + 10;
             var y = inner.y + 266;
@@ -521,7 +521,7 @@ namespace MusicTowers
             Block(r);
             Slice(r, T("panel_side"), 44, 44, 70, 70, 0.4f, new Color(1, 1, 1, 0.92f));
             Text(new Rect(r.x + 28, r.y + 12, r.width - 56, r.height - 20),
-                $"{lv.name}: {lv.key} {lv.scale}, {lv.bpm} BPM{(_runner.Hard ? ", hard" : "")}.  Click a pad to build or upgrade; each tower fires on its own notes. " +
+                $"{lv.name}: {lv.key} {lv.scale}{(_runner.Data.Progression != null ? ", chords " + _runner.Data.Progression.name : "")}, {lv.bpm} BPM{(_runner.Hard ? ", hard" : "")}.  Click a pad to build or upgrade; each tower fires on its own notes. " +
                 "Scroll to zoom, Q/E to rotate, H hides this.", _small, Parchment, TextAnchor.UpperCenter);
         }
 

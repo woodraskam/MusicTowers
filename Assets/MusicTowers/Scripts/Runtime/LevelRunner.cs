@@ -60,6 +60,10 @@ namespace MusicTowers
             Path = path;
             Crowd = crowd;
             Hard = hard;
+            Rng = new System.Random(Seed());
+            if (data.Level.progressions is { Length: > 0 } progs)
+                data.Progression = progs[Rng.Next(progs.Length)];
+            Debug.Log($"[MusicTowers] Seed {_seed}, progression {data.Progression?.name ?? "none"}");
             Groove = data.Level.startGroove;
             StartFans = Fans = hard ? data.Level.fansHard : data.Level.fans;
             crowd.SetFans(Fans);
@@ -136,7 +140,7 @@ namespace MusicTowers
             var go = new GameObject(id);
             go.transform.SetParent(_enemyRoot, false);
             var e = go.AddComponent<Enemy>();
-            e.Init(def, Path, this, Hard ? 1.25f : 1f);
+            e.Init(def, Path, this, (Hard ? 1.25f : 1f) * (1f + Data.Level.healthPerWave * WaveIndex));
             Enemies.Add(e);
         }
 
@@ -198,6 +202,35 @@ namespace MusicTowers
         }
 
         public bool CanAfford(int cost) => Groove >= cost;
+
+        // ------------------------------------------------------------------ variety
+
+        /// <summary>This play's randomness: the chord progression, build offers and upgrade combos. <c>-seed N</c> repeats a play.</summary>
+        public System.Random Rng { get; private set; }
+        int _seed;
+
+        int Seed()
+        {
+            var args = System.Environment.GetCommandLineArgs();
+            var i = System.Array.IndexOf(args, "-seed");
+            _seed = i >= 0 && i + 1 < args.Length && int.TryParse(args[i + 1], out var s) ? s : System.Environment.TickCount & 0x7fffffff;
+            return _seed;
+        }
+
+        public const int BuildOffers = 3;
+        readonly Dictionary<Instrument, List<SegmentDef>> _offers = new();
+
+        /// <summary>
+        /// The segments a new tower of this instrument can start with: three drawn at random from the library, redrawn
+        /// after each one is placed, so every band (and every play) comes out different.
+        /// </summary>
+        public IReadOnlyList<SegmentDef> BuildOffer(Instrument instrument)
+        {
+            if (_offers.TryGetValue(instrument, out var offer)) return offer;
+            offer = Data.SegmentsByInstrument.TryGetValue(instrument, out var all) ? all.OrderBy(_ => Rng.Next()).Take(BuildOffers).ToList() : new List<SegmentDef>();
+            _offers[instrument] = offer;
+            return offer;
+        }
         public bool CanSwap => State == LevelState.Build;
 
         public static int UpgradeCost(Tower t) => t.Tier >= Mathf.Min(Tower.MaxTier, t.Segment.tiers.Length) ? -1 : t.Segment.tiers[t.Tier].cost;
@@ -213,6 +246,7 @@ namespace MusicTowers
             t.Spent = segment.cost;
             pad.Tower = t;
             Towers.Add(t);
+            _offers.Remove(segment.Instrument); // the next tower of this kind gets a fresh pick
             Conductor.Metronome = false;
             return t;
         }
@@ -227,7 +261,7 @@ namespace MusicTowers
             if (cost < 0 || !CanAfford(cost)) return false;
             Groove -= cost;
             t.Spent += cost;
-            t.SetPattern(t.Segment, t.Tier + 1, NextBeatForChanges(), option);
+            t.SetPattern(t.Segment, t.Tier + 1, NextBeatForChanges(), t.OfferedOption(option));
             return true;
         }
 

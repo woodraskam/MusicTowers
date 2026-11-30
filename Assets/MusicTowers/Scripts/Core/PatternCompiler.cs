@@ -86,8 +86,12 @@ namespace MusicTowers
         public const float DefaultVelocity = 0.8f;
 
         /// <param name="choices">The option picked at each tier (index by tier - 1; tier 1 has none). Missing entries pick option 0.</param>
+        /// <param name="progression">
+        /// The song's chords, one per bar, as scale degrees of the key. A segment with <see cref="SegmentDef.chords"/> plays
+        /// its pitched lanes relative to each bar's chord root, and its loop is stretched to cover the whole progression.
+        /// </param>
         public static CompiledPattern Compile(SegmentDef segment, int tier, InstrumentDef instrument, string key, string scale,
-            IReadOnlyList<int> choices = null)
+            IReadOnlyList<int> choices = null, IReadOnlyList<int> progression = null)
         {
             if (segment == null) throw new ArgumentNullException(nameof(segment));
             if (instrument == null) throw new ArgumentNullException(nameof(instrument));
@@ -95,37 +99,52 @@ namespace MusicTowers
                 throw new ArgumentException($"Segment {segment.id} has no tiers");
             tier = Math.Max(1, Math.Min(tier, segment.tiers.Length));
 
-            var length = Math.Max(1, segment.bars) * BeatClock.StepsPerBar;
-            var hits = new StepHit[length];
-            var scaleSteps = MusicTheory.Scale(scale);
-            var root = MusicTheory.RootMidi(MusicTheory.PitchClass(key), instrument.octave);
-
+            // The loop is as long as its longest part: the segment, any lane (a one-bar lane repeats under a four-bar
+            // fill), and the chord progression when the segment follows it. Lanes must be whole bars.
+            var segLength = Math.Max(1, segment.bars) * BeatClock.StepsPerBar;
+            var follow = segment.chords && instrument.pitched && progression != null && progression.Count > 0;
+            var length = follow ? Lcm(segLength, progression.Count * BeatClock.StepsPerBar) : segLength;
+            var lanes = new List<(int tier, LaneDef lane, string steps)>();
             for (var t = 0; t < tier; t++)
             {
                 var choice = choices != null && t < choices.Count ? choices[t] : 0;
                 foreach (var lane in segment.tiers[t].LanesFor(choice))
                 {
                     var steps = Clean(lane.steps);
-                    if (steps.Length != length)
+                    if (steps.Length == 0 || steps.Length % BeatClock.StepsPerBar != 0)
                         throw new FormatException(
-                            $"Segment {segment.id} tier {t + 1} lane '{lane.sample}' has {steps.Length} steps, expected {length}");
+                            $"Segment {segment.id} tier {t + 1} lane '{lane.sample}' has {steps.Length} steps, expected whole bars of {BeatClock.StepsPerBar}");
+                    lanes.Add((t, lane, steps));
+                    length = Lcm(length, steps.Length);
+                }
+            }
+            var hits = new StepHit[length];
+            var scaleSteps = MusicTheory.Scale(scale);
+            var root = MusicTheory.RootMidi(MusicTheory.PitchClass(key), instrument.octave);
+
+            foreach (var (t, lane, steps) in lanes)
+            {
+                {
+                    var laneLength = steps.Length;
 
                     var sample = instrument.Sample(lane.sample)
                         ?? throw new FormatException($"Segment {segment.id}: {instrument.instrument} has no sample '{lane.sample}'");
 
-                    int midi = -1, semis = 0;
-                    if (instrument.pitched)
-                    {
-                        midi = root + MusicTheory.DegreeToSemitones(lane.degree, scaleSteps) + 12 * lane.octave;
-                        semis = midi - sample.rootMidi;
-                    }
-
                     for (var i = 0; i < length; i++)
                     {
-                        var c = steps[i];
+                        var si = i % laneLength;
+                        var c = steps[si];
                         if (c != 'x' && c != 'X') continue;
                         var hold = 1;
-                        while (i + hold < length && steps[i + hold] == '-') hold++;
+                        while (si + hold < laneLength && steps[si + hold] == '-') hold++;
+
+                        int midi = -1, semis = 0;
+                        if (instrument.pitched)
+                        {
+                            var degree = lane.degree + (follow ? ChordRoot(progression[i / BeatClock.StepsPerBar % progression.Count]) : 0);
+                            midi = root + MusicTheory.DegreeToSemitones(degree, scaleSteps) + 12 * lane.octave;
+                            semis = midi - sample.rootMidi;
+                        }
 
                         var accent = c == 'X';
                         var v = lane.velocity > 0 ? lane.velocity : DefaultVelocity;
@@ -148,6 +167,20 @@ namespace MusicTowers
             }
 
             return new CompiledPattern(segment.id, segment.Instrument, tier, length, hits);
+        }
+
+        /// <summary>A chord's root kept near the key root (VI and VII sit below it, III and iv above) so lines don't jump an octave.</summary>
+        public static int ChordRoot(int degree)
+        {
+            var d = ((degree % 7) + 7) % 7;
+            return d > 3 ? d - 7 : d;
+        }
+
+        static int Lcm(int a, int b)
+        {
+            int x = a, y = b;
+            while (y != 0) (x, y) = (y, x % y);
+            return a / x * b;
         }
 
         /// <summary>Drops the spaces and bar lines that make step strings readable ("x... x... | x... x...").</summary>

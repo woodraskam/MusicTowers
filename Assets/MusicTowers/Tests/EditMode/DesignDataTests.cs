@@ -10,30 +10,37 @@ namespace MusicTowers.Tests
         public void PrototypeLevel_LoadsAndEverySegmentCompilesAtEveryTier()
         {
             var data = DesignData.Load("rock_01");
-            Assert.AreEqual(8, data.Level.waves.Length, "the design calls for 8 waves");
+            Assert.That(data.Level.waves.Length, Is.InRange(8, 16), "a level has 8 to 16 waves");
             Assert.Greater(data.Level.pads.Length, 0);
             Assert.GreaterOrEqual(data.Level.path.Length, 4);
 
             foreach (var inst in new[] { Instrument.Drums, Instrument.Bass, Instrument.Guitar, Instrument.Keys })
-                Assert.GreaterOrEqual(data.SegmentsByInstrument[inst].Count, 2, $"{inst} needs two segments for the prototype");
+                Assert.GreaterOrEqual(data.SegmentsByInstrument[inst].Count, 5, $"{inst} needs a library to draw offers from");
+            Assert.GreaterOrEqual(data.Level.progressions.Length, 2, "a level offers several chord progressions");
 
             foreach (var seg in data.Segments.Values)
             {
-                // Every combo of upgrade options adds notes on top of the tier below it.
-                for (var option = 0; option < 3; option++)
+                // Every combo of upgrade options adds notes on top of the tier below it, in every progression.
+                var maxOptions = seg.tiers.Max(t => t.OptionCount);
+                foreach (var prog in data.Level.progressions)
                 {
-                    var choices = Enumerable.Repeat(option, seg.tiers.Length).ToArray();
-                    var previous = 0;
-                    for (var tier = 1; tier <= seg.tiers.Length; tier++)
+                    data.Progression = prog;
+                    for (var option = 0; option < maxOptions; option++)
                     {
-                        var p = data.Compile(seg, tier, choices);
-                        var notes = p.Hits.Sum(h => h.ChordSize);
-                        Assert.Greater(notes, previous, $"{seg.id} tier {tier} option {option} should add notes");
-                        previous = notes;
+                        var choices = Enumerable.Repeat(option, seg.tiers.Length).ToArray();
+                        var previous = 0;
+                        for (var tier = 1; tier <= seg.tiers.Length; tier++)
+                        {
+                            var p = data.Compile(seg, tier, choices);
+                            var notes = p.Hits.Sum(h => h.ChordSize);
+                            Assert.Greater(notes, previous, $"{seg.id} tier {tier} option {option} should add notes");
+                            previous = notes;
+                        }
                     }
                 }
+                data.Progression = null;
                 foreach (var tier in seg.tiers.Skip(1))
-                    Assert.AreEqual(3, tier.OptionCount, $"{seg.id}: each upgrade offers three combos");
+                    Assert.GreaterOrEqual(tier.OptionCount, Tower.OffersPerUpgrade, $"{seg.id}: each upgrade offers three combos");
             }
         }
 

@@ -185,6 +185,38 @@ namespace MusicTowers.Tests
             seg.tiers[0].lanes[0].sample = "cowbell";
             Assert.Throws<FormatException>(() => PatternCompiler.Compile(seg, 1, Drums(), "E", "minor"));
         }
+
+        [Test]
+        public void ChordSegments_FollowTheProgression()
+        {
+            var seg = new SegmentDef
+            {
+                id = "bass_follow", instrument = "Bass", chords = true, bars = 1,
+                tiers = new[] { new TierDef { lanes = new[] { new LaneDef { sample = "bass", degree = 0, steps = "x... .... .... ...." } } } },
+            };
+            // E minor, i VI III VII: roots E2, C2 (VI sits below the key root), G2, D2; the one-bar loop spans all four bars.
+            var p = PatternCompiler.Compile(seg, 1, Bass(), "E", "minor", null, new[] { 0, 5, 2, 6 });
+            Assert.AreEqual(64, p.LengthSteps);
+            Assert.AreEqual(40, p.HitAt(0).Notes[0].Midi);
+            Assert.AreEqual(36, p.HitAt(16).Notes[0].Midi);
+            Assert.AreEqual(43, p.HitAt(32).Notes[0].Midi);
+            Assert.AreEqual(38, p.HitAt(48).Notes[0].Midi);
+
+            // Without a progression it stays on the key root, a one-bar loop.
+            Assert.AreEqual(16, PatternCompiler.Compile(seg, 1, Bass(), "E", "minor").LengthSteps);
+        }
+
+        [Test]
+        public void LongerLanes_StretchTheLoop()
+        {
+            var seg = Backbeat();
+            seg.tiers[1].lanes[0].steps = ".... .... .... .... | .... .... .... ...x";
+            var p = PatternCompiler.Compile(seg, 2, Drums(), "E", "minor");
+            Assert.AreEqual(32, p.LengthSteps);
+            Assert.IsNotNull(p.HitAt(16)); // the one-bar kick repeats in bar 2
+            Assert.IsNotNull(p.HitAt(31));
+            Assert.IsNull(p.HitAt(15)?.Notes.Find(n => n.Sample == "hat"));
+        }
     }
 
     public class WavePlanTests

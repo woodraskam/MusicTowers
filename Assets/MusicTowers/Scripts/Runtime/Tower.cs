@@ -42,10 +42,43 @@ namespace MusicTowers
 
         public int MaxTierForSegment => Mathf.Min(MaxTier, Segment.tiers.Length);
 
-        /// <summary>The combos the next upgrade offers, or null at max tier.</summary>
-        public OptionDef[] NextOptions => Tier >= MaxTierForSegment ? null
-            : Segment.tiers[Tier].options is { Length: > 0 } o ? o
-            : new[] { new OptionDef { name = "Add notes", lanes = Segment.tiers[Tier].lanes } };
+        /// <summary>
+        /// The combos the next upgrade offers (three drawn at random from the tier's pool each time the tower changes), or
+        /// null at max tier. Indices into this array are what <see cref="Preview"/> and <see cref="LevelRunner.Upgrade"/> take.
+        /// </summary>
+        public OptionDef[] NextOptions { get; private set; }
+        int[] _offer = Array.Empty<int>();
+
+        /// <summary>The tier's real option index for an offered card.</summary>
+        public int OfferedOption(int offerIndex) => offerIndex >= 0 && offerIndex < _offer.Length ? _offer[offerIndex] : 0;
+
+        public const int OffersPerUpgrade = 3;
+
+        void RollOffer()
+        {
+            if (Tier >= MaxTierForSegment)
+            {
+                NextOptions = null;
+                _offer = Array.Empty<int>();
+                return;
+            }
+            var next = Segment.tiers[Tier];
+            if (next.options is not { Length: > 0 } all)
+            {
+                NextOptions = new[] { new OptionDef { name = "Add notes", lanes = next.lanes } };
+                _offer = new[] { 0 };
+                return;
+            }
+            var idx = new List<int>();
+            for (var i = 0; i < all.Length; i++) idx.Add(i);
+            for (var i = idx.Count - 1; i > 0; i--)
+            {
+                var j = _runner.Rng.Next(i + 1);
+                (idx[i], idx[j]) = (idx[j], idx[i]);
+            }
+            _offer = idx.GetRange(0, Math.Min(OffersPerUpgrade, idx.Count)).ToArray();
+            NextOptions = Array.ConvertAll(_offer, i => all[i]);
+        }
         public const float SpeakerBoost = 1.15f;
 
         /// <summary>The pattern currently heard (null until the tower's first bar starts).</summary>
@@ -100,6 +133,7 @@ namespace MusicTowers
             _pending = _committed;
             _pendingFrom = fromStep;
             PreviewOption = -1;
+            RollOffer();
             UpdateTierLook();
         }
 
@@ -111,7 +145,7 @@ namespace MusicTowers
         {
             if (Tier >= MaxTierForSegment) return;
             var choices = (int[])_choices.Clone();
-            choices[Tier] = option;
+            choices[Tier] = OfferedOption(option);
             _pending = _runner.Data.Compile(Segment, Tier + 1, choices);
             _pendingFrom = Math.Max(_runner.NextBeatForChanges(), _activeFrom);
             PreviewOption = option;
