@@ -3,28 +3,71 @@
     {
       "instrument": "Drums", "pitched": false, "octave": 0, "volume": 0.9,
       "samples": [
-        { "name": "kick",  "placeholder": "kick" },
-        { "name": "snare", "placeholder": "snare" },
-        { "name": "hat",   "placeholder": "hat" },
-        { "name": "tom",   "placeholder": "tom" },
-        { "name": "crash", "placeholder": "crash" }
+        {"name": "kick", "placeholder": "kick"},
+        {"name": "snare", "placeholder": "snare"},
+        {"name": "hat", "placeholder": "hat"},
+        {"name": "tom", "placeholder": "tom"},
+        {"name": "crash", "placeholder": "crash"},
+        {"name": "clap", "placeholder": "snare"},
+        {"name": "rim", "placeholder": "hat"},
+        {"name": "shaker", "placeholder": "hat"},
+        {"name": "ride", "placeholder": "crash"},
+        {"name": "cowbell", "placeholder": "tom"},
+        {"name": "kick_808", "placeholder": "kick"},
+        {"name": "snare_brush", "placeholder": "snare"},
+        {"name": "hat_open", "placeholder": "hat"},
+        {"name": "tambourine", "placeholder": "hat"},
+        {"name": "conga", "placeholder": "tom"},
+        {"name": "bongo", "placeholder": "tom"},
+        {"name": "clave", "placeholder": "hat"},
+        {"name": "splash", "placeholder": "crash"}
       ]
     },
     {
       "instrument": "Bass", "pitched": true, "octave": 2, "volume": 0.8,
-      "samples": [ { "name": "bass", "rootMidi": 40, "placeholder": "bass" } ]
+      "samples": [
+        {"name": "bass", "rootMidi": 40, "placeholder": "bass"},
+        {"name": "bass_synth", "rootMidi": 40, "placeholder": "bass"},
+        {"name": "bass_pluck", "rootMidi": 40, "placeholder": "bass"},
+        {"name": "bass_fretless", "rootMidi": 40, "placeholder": "bass"},
+        {"name": "bass_fm", "rootMidi": 40, "placeholder": "bass"},
+        {"name": "bass_acid", "rootMidi": 40, "placeholder": "bass"}
+      ]
     },
     {
       "instrument": "Guitar", "pitched": true, "octave": 3, "volume": 0.45,
-      "samples": [ { "name": "guitar", "rootMidi": 52, "placeholder": "guitar" } ]
+      "samples": [
+        {"name": "guitar", "rootMidi": 52, "placeholder": "guitar"},
+        {"name": "guitar_clean", "rootMidi": 52, "placeholder": "guitar"},
+        {"name": "guitar_lead", "rootMidi": 52, "placeholder": "lead"},
+        {"name": "guitar_muted", "rootMidi": 52, "placeholder": "guitar"},
+        {"name": "guitar_12string", "rootMidi": 52, "placeholder": "guitar"},
+        {"name": "guitar_fuzz", "rootMidi": 52, "placeholder": "guitar"}
+      ]
     },
     {
       "instrument": "Keys", "pitched": true, "octave": 4, "volume": 0.35,
-      "samples": [ { "name": "keys", "rootMidi": 64, "placeholder": "keys" } ]
+      "samples": [
+        {"name": "keys", "rootMidi": 64, "placeholder": "keys"},
+        {"name": "organ", "rootMidi": 64, "placeholder": "keys"},
+        {"name": "epiano", "rootMidi": 64, "placeholder": "keys"},
+        {"name": "bells", "rootMidi": 64, "placeholder": "keys"},
+        {"name": "piano", "rootMidi": 64, "placeholder": "keys"},
+        {"name": "clav", "rootMidi": 64, "placeholder": "keys"},
+        {"name": "harpsichord", "rootMidi": 64, "placeholder": "keys"},
+        {"name": "vibes", "rootMidi": 64, "placeholder": "keys"},
+        {"name": "marimba", "rootMidi": 64, "placeholder": "keys"}
+      ]
     },
     {
       "instrument": "Synth", "pitched": true, "octave": 4, "volume": 0.35,
-      "samples": [ { "name": "lead", "rootMidi": 64, "placeholder": "lead" } ]
+      "samples": [
+        {"name": "lead", "rootMidi": 64, "placeholder": "lead"},
+        {"name": "pad", "rootMidi": 64, "placeholder": "lead"},
+        {"name": "lead_saw", "rootMidi": 64, "placeholder": "lead"},
+        {"name": "arp_pluck", "rootMidi": 64, "placeholder": "lead"},
+        {"name": "choir", "rootMidi": 64, "placeholder": "lead"}
+      ]
     }
   ]
 }

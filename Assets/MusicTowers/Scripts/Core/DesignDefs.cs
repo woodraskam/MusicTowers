@@ -20,6 +20,38 @@ namespace MusicTowers
     public class SegmentFile
     {
         public SegmentDef[] segments = Array.Empty<SegmentDef>();
+        /// <summary>Shared upgrade combos: a tier names a pool instead of listing its own options.</summary>
+        public PoolDef[] pools = Array.Empty<PoolDef>();
+
+        /// <summary>Fills every tier that names a <see cref="TierDef.pool"/> with that pool's options. Call once after loading.</summary>
+        public SegmentFile Resolve()
+        {
+            foreach (var s in segments)
+                foreach (var t in s.tiers ?? Array.Empty<TierDef>())
+                {
+                    if (string.IsNullOrEmpty(t.pool)) continue;
+                    var pool = Array.Find(pools ?? Array.Empty<PoolDef>(), p => p.id == t.pool)
+                        ?? throw new FormatException($"Segment {s.id}: unknown pool '{t.pool}'");
+                    t.options = pool.options;
+                }
+            return this;
+        }
+    }
+
+    /// <summary>A named list of upgrade combos several segments share (all chord-relative, so they fit any of them).</summary>
+    [Serializable]
+    public class PoolDef
+    {
+        public string id = "";
+        public OptionDef[] options = Array.Empty<OptionDef>();
+    }
+
+    /// <summary>A loop of chords, as scale degrees of the key (0 = i, 5 = VI, 2 = III, 6 = VII), one per bar.</summary>
+    [Serializable]
+    public class ProgressionDef
+    {
+        public string name = "";
+        public int[] chords = Array.Empty<int>();
     }
 
     /// <summary>
@@ -34,6 +66,11 @@ namespace MusicTowers
         /// <summary>Drums, Bass, Guitar, Keys or Synth (matches <see cref="Instrument"/>).</summary>
         public string instrument = "";
         public string description = "";
+        /// <summary>
+        /// Pitched lanes follow the level's chord progression: <c>degree</c> counts scale steps from the current bar's chord
+        /// root instead of the key root, so one pattern fits every progression and stays in key.
+        /// </summary>
+        public bool chords;
         /// <summary>Loop length in bars. Every lane string is bars * stepsPerBar characters (spaces and | ignored).</summary>
         public int bars = 1;
         /// <summary>Groove to buy (tier 1) when placing a tower with this segment.</summary>
@@ -52,6 +89,8 @@ namespace MusicTowers
         public LaneDef[] lanes = Array.Empty<LaneDef>();
         /// <summary>The combos an upgrade offers (three in the rock set): the player previews them in the mix and picks one.</summary>
         public OptionDef[] options = Array.Empty<OptionDef>();
+        /// <summary>Takes its options from <see cref="SegmentFile.pools"/> (filled in by <see cref="SegmentFile.Resolve"/>).</summary>
+        public string pool = "";
 
         public int OptionCount => options != null && options.Length > 0 ? options.Length : 1;
 
@@ -185,6 +224,8 @@ namespace MusicTowers
         public int groovePerTowerBar;
         /// <summary>Enemy health grows by this fraction each wave (0.3: wave 12 has 4.3x health).</summary>
         public float healthPerWave;
+        /// <summary>Chord loops the song can use; one is picked at random each play.</summary>
+        public ProgressionDef[] progressions = Array.Empty<ProgressionDef>();
         public int fans = 20;
         public int fansHard = 10;
         /// <summary>Bars of build time before wave 1 and between waves (the song keeps looping through them).</summary>

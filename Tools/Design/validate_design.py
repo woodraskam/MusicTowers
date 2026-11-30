@@ -49,7 +49,10 @@ def check_segments(samples, show):
     segs = {}
     for path in sorted(glob.glob(os.path.join(DESIGN, "Segments", "*.segments.json"))):
         where = os.path.relpath(path, ROOT)
-        for seg in load(path)["segments"]:
+        data = load(path)
+        pools = {p["id"]: p["options"] for p in data.get("pools", [])}
+        used = set()
+        for seg in data["segments"]:
             sid = seg["id"]
             if sid in segs:
                 err(where, f"duplicate segment id {sid}")
@@ -58,18 +61,28 @@ def check_segments(samples, show):
             if inst not in samples:
                 err(where, f"{sid}: unknown instrument {inst}")
                 continue
-            length = seg.get("bars", 1) * STEPS_PER_BAR
             if not seg.get("tiers"):
                 err(where, f"{sid}: no tiers")
             if len(seg.get("tiers", [])) != 3:
                 err(where, f"{sid}: expected 3 tiers, found {len(seg.get('tiers', []))}")
             for t, tier in enumerate(seg.get("tiers", []), 1):
-                # Tier 1 is plain lanes; upgrade tiers offer options (combos the player previews and picks).
-                choices = [(o.get("name", "?"), o.get("lanes", [])) for o in tier.get("options", [])] or [("", tier.get("lanes", []))]
-                if t == 1 and tier.get("options"):
+                # Tier 1 is plain lanes; upgrade tiers offer combos, their own or a shared pool's.
+                options = tier.get("options", [])
+                if tier.get("pool"):
+                    if tier["pool"] not in pools:
+                        err(where, f"{sid} tier {t}: unknown pool {tier['pool']}")
+                        continue
+                    used.add(tier["pool"])
+                    options = pools[tier["pool"]]
+                    if not tier["pool"].startswith(inst.lower()):
+                        err(where, f"{sid} tier {t}: pool {tier['pool']} is for another instrument")
+                choices = [(o.get("name", "?"), o.get("lanes", [])) for o in options] or [("", tier.get("lanes", []))]
+                if t == 1 and options:
                     err(where, f"{sid} tier 1: options are for upgrade tiers only")
-                if t > 1 and tier.get("options") and tier.get("lanes"):
+                if t > 1 and options and tier.get("lanes"):
                     err(where, f"{sid} tier {t}: has both lanes and options")
+                if t > 1 and 0 < len(options) < 3:
+                    err(where, f"{sid} tier {t}: an upgrade offers 3 combos, the pool has {len(options)}")
                 names = [n for n, _ in choices]
                 if len(set(names)) != len(names):
                     err(where, f"{sid} tier {t}: duplicate option names")
@@ -78,8 +91,10 @@ def check_segments(samples, show):
                     hits = 0
                     for lane in lanes:
                         steps = clean(lane["steps"])
-                        if len(steps) != length:
-                            err(where, f"{label} lane {lane['sample']}: {len(steps)} steps, expected {length}")
+                        if len(steps) == 0 or len(steps) % STEPS_PER_BAR or len(steps) // STEPS_PER_BAR not in (1, 2, 4):
+                            err(where, f"{label} lane {lane['sample']}: {len(steps)} steps, expected 1, 2 or 4 bars")
+                        if t == 1 and steps and (seg.get("bars", 1) * STEPS_PER_BAR) % len(steps):
+                            err(where, f"{label} lane {lane['sample']}: tier 1 lanes must fit the segment's {seg.get('bars', 1)} bars")
                         bad = set(steps) - set("xX-.")
                         if bad:
                             err(where, f"{label}: bad step characters {''.join(sorted(bad))}")
@@ -89,9 +104,12 @@ def check_segments(samples, show):
                             err(where, f"{label}: {inst} has no sample {lane['sample']}")
                         hits += sum(c in "xX" for c in steps)
                         if show:
-                            print(f"  {sid:22} t{t} {oname[:14]:14} {lane['sample']:7} d{lane.get('degree', 0):>3} {lane['steps']}")
+                            print(f"  {sid:22} t{t} {oname[:14]:14} {lane['sample']:12} d{lane.get('degree', 0):>3} {lane['steps']}")
                     if hits == 0:
                         err(where, f"{label}: adds no notes")
+        for pid in pools:
+            if pid not in used:
+                err(where, f"pool {pid} is not used by any segment")
     return segs
 
 
@@ -121,6 +139,9 @@ def check_levels(segs, enemies):
             d = min(dist_to_segment(pad["x"], pad["z"], *wp[j], *wp[j + 1]) for j in range(len(wp) - 1))
             if d < PAD_CLEARANCE:
                 err(where, f"pad {i} at ({pad['x']}, {pad['z']}) is {d:.2f} m from the path")
+        for p in lv.get("progressions", []):
+            if len(p["chords"]) not in (1, 2, 4) or any(not 0 <= c <= 6 for c in p["chords"]):
+                err(where, f"progression {p['name']}: 1, 2 or 4 chords, each a scale degree 0-6")
         if not 8 <= len(lv["waves"]) <= 16:
             err(where, f"{len(lv['waves'])} waves, expected 8 to 16")
         for w, wave in enumerate(lv["waves"], 1):

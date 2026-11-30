@@ -38,7 +38,7 @@ namespace MusicTowers
                 d.Enemies[e.id] = e;
 
             var segFile = string.IsNullOrEmpty(d.Level.segments) ? d.Level.world : d.Level.segments;
-            foreach (var s in Read<SegmentFile>(Path.Combine("Segments", segFile + ".segments.json")).segments)
+            foreach (var s in Read<SegmentFile>(Path.Combine("Segments", segFile + ".segments.json")).Resolve().segments)
             {
                 d.Segments[s.id] = s;
                 if (!d.SegmentsByInstrument.TryGetValue(s.Instrument, out var list))
@@ -48,8 +48,11 @@ namespace MusicTowers
             return d;
         }
 
+        /// <summary>The chord loop this play uses (picked by the level runner), or null for the key root only.</summary>
+        public ProgressionDef Progression;
+
         public CompiledPattern Compile(SegmentDef segment, int tier, IReadOnlyList<int> choices = null) =>
-            PatternCompiler.Compile(segment, tier, Instruments[segment.Instrument], Level.key, Level.scale, choices);
+            PatternCompiler.Compile(segment, tier, Instruments[segment.Instrument], Level.key, Level.scale, choices, Progression?.chords);
 
         static T Read<T>(string relative)
         {

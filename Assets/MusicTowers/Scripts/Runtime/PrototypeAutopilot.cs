@@ -67,12 +67,14 @@ namespace MusicTowers
         bool TryPlace()
         {
             var instrument = Band[_placed % Band.Length];
-            if (!_runner.Data.SegmentsByInstrument.TryGetValue(instrument, out var segments) || segments.Count == 0) return false;
-            var segment = segments[0];
+            var segments = _runner.BuildOffer(instrument);
+            if (segments.Count == 0) return false;
+            var segment = segments[_placed / Band.Length % segments.Count];
             if (!_runner.CanAfford(segment.cost)) return false;
             var pad = _runner.Pads.Where(p => p.Tower == null)
                 .OrderBy(p => DistanceToPath(p.transform.position)).FirstOrDefault();
             if (pad == null || _runner.Place(pad, segment) == null) return false;
+            Debug.Log($"[Autopilot] placed {instrument}: {segment.name}");
             _placed++;
             return true;
         }

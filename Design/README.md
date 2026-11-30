@@ -31,13 +31,22 @@ bar lines. The song starts at step 0 and loops every placed segment from there, 
 }
 ```
 
-- `steps` is one character per 16th, `bars * 16` long. Spaces and `|` are ignored, so group by beat and bar.
+- `steps` is one character per 16th, a whole number of bars (1, 2 or 4). Spaces and `|` are ignored, so group by
+  beat and bar. A shorter lane repeats: a one-bar hat lane under a four-bar fill plays four times. The loop is as long
+  as its longest lane (at most four bars).
   `x` hit, `X` accent (louder, and towers hit harder), `-` hold the previous note, `.` rest.
-- **Upgrade tiers offer combos.** Tier 1 has `lanes`. Tiers 2 and 3 have `options` instead: three named combos
-  (`{ "name", "description", "lanes" }`) the player previews in the live mix and picks one of. The pick is stored
-  per tier, so tier 3's combo plays on top of whichever tier 2 combo was chosen; every combination stays in key.
+- **Upgrade tiers offer combos.** Tier 1 has `lanes`. Tiers 2 and 3 have `options`, or name a shared `pool` from the
+  file's `pools` list (`drums_t2`, `bass_t3`, ...). Each upgrade shows three combos drawn at random from the list, the
+  player previews them in the live mix and picks one. Picks are stored per tier, so tier 3 plays on top of the tier 2
+  combo. Pools hold six or seven combos per instrument and tier.
+- **Building offers three segments.** A new tower of an instrument offers three segments drawn at random from the
+  library, redrawn after each one is placed, so every band comes out different.
 - **Tiers are cumulative.** Tier 2 plays tier 1's lanes plus its own, so an upgrade only ever adds notes. Tier 1's
   price is the segment's `cost`; each later tier has its own `cost`. Three tiers per segment.
+- **`"chords": true` segments follow the chord progression.** The level lists `progressions` (four chords, one per
+  bar, as scale degrees: 0 i, 2 III, 3 iv, 4 v, 5 VI, 6 VII) and each play picks one at random. In a chord segment a
+  lane's `degree` counts from the current bar's chord root, so `degree` 0/2/4 is that chord's triad and the line moves
+  with the progression. VI and VII sit just below the key root, III and iv just above. Drums ignore it.
 - **Pitched lanes use scale degrees**, never note names: `degree` 0 is the key root, 2 the third, 4 the fifth,
   7 the octave, -1 the step below the root. `octave` adds whole octaves. The level's `key` and `scale` turn
   degrees into notes, so every segment is in key in every level. A power chord is three lanes with the same steps
@@ -62,6 +71,7 @@ recording exists in `Assets/MusicTowers/Resources/Samples/<Instrument>/<sample>`
 | `segments` | Which `Segments/<name>.segments.json` the level offers |
 | `startGroove` | Groove (in-level money) at the start; kills pay more |
 | `healthPerWave` | Enemy health grows by this fraction each wave |
+| `progressions` | Chord loops `{ name, chords }` the song can use; one is picked at random each play (`-seed N` repeats a play) |
 | `groovePerBar`, `groovePerTowerBar` | Groove paid on every bar line while the song plays, plus this much per tower, so building never stalls |
 | `fans`, `fansHard` | Lives: fans in the mosh pit on Normal and Hard |
 | `breakBars` | Bars of build break before wave 1 and between waves. The player can start the next wave early |
