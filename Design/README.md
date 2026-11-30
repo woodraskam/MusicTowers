@@ -61,13 +61,14 @@ recording exists in `Assets/MusicTowers/Resources/Samples/<Instrument>/<sample>`
 | `bpm`, `key`, `scale` | Fixed tempo and key for the whole level. Scales: major, minor, dorian, mixolydian, minor/major pentatonic |
 | `segments` | Which `Segments/<name>.segments.json` the level offers |
 | `startGroove` | Groove (in-level money) at the start; kills pay more |
+| `healthPerWave` | Enemy health grows by this fraction each wave |
 | `groovePerBar`, `groovePerTowerBar` | Groove paid on every bar line while the song plays, plus this much per tower, so building never stalls |
 | `fans`, `fansHard` | Lives: fans in the mosh pit on Normal and Hard |
 | `breakBars` | Bars of build break before wave 1 and between waves. The player can start the next wave early |
 | `swapFee` | Groove to swap a tower's segment (build breaks only; the tier is kept) |
 | `path` | Waypoints as flat `[x0, z0, x1, z1, ...]` in metres on the ground; the mosh pit sits past the last one |
 | `pads` | Tower spots `{x, z}`; `speaker: true` puts a speaker stone beside it (+15% for now, harmony bonus later) |
-| `waves` | 8 waves, each `{bars, spawns}`; a spawn is `{enemy, count, bar, every}`: the first at `bar` (0-based in the wave), then one every `every` 16ths. Spawns past the wave's end are dropped |
+| `waves` | 8 to 16 waves (rock_01 has 12), each `{bars, spawns}`; a spawn is `{enemy, count, bar, every}`: the first at `bar` (0-based in the wave), then one every `every` 16ths. Spawns past the wave's end are dropped |
 
 Pads must sit at least 1.8 m from the path's centre line (the path is 2 m wide); the validator checks it.
 

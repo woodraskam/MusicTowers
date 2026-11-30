@@ -136,7 +136,7 @@ namespace MusicTowers
             var go = new GameObject(id);
             go.transform.SetParent(_enemyRoot, false);
             var e = go.AddComponent<Enemy>();
-            e.Init(def, Path, this, Hard ? 1.25f : 1f);
+            e.Init(def, Path, this, (Hard ? 1.25f : 1f) * (1f + Data.Level.healthPerWave * WaveIndex));
             Enemies.Add(e);
         }
 

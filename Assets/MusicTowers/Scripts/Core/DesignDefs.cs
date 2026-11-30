@@ -183,6 +183,8 @@ namespace MusicTowers
         public int groovePerBar;
         /// <summary>Extra Groove per bar for each tower playing: a fuller song pays more.</summary>
         public int groovePerTowerBar;
+        /// <summary>Enemy health grows by this fraction each wave (0.3: wave 12 has 4.3x health).</summary>
+        public float healthPerWave;
         public int fans = 20;
         public int fansHard = 10;
         /// <summary>Bars of build time before wave 1 and between waves (the song keeps looping through them).</summary>

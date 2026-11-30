@@ -9,6 +9,7 @@
   "startGroove": 400,
   "groovePerBar": 6,
   "groovePerTowerBar": 1,
+  "healthPerWave": 0.3,
   "fans": 20,
   "fansHard": 10,
   "breakBars": 4,
@@ -42,33 +43,59 @@
     { "x": 15,    "z": -8.5 }
   ],
   "waves": [
-    { "bars": 16, "spawns": [ { "enemy": "shardling", "count": 8, "bar": 0, "every": 8 } ] },
-    { "bars": 16, "spawns": [ { "enemy": "shardling", "count": 14, "bar": 0, "every": 6 } ] },
     { "bars": 16, "spawns": [
-      { "enemy": "shardling", "count": 10, "bar": 0, "every": 8 },
-      { "enemy": "hushbell", "count": 4, "bar": 4, "every": 16 }
+      { "enemy": "shardling", "count": 12, "bar": 0, "every": 8 }
     ] },
     { "bars": 16, "spawns": [
-      { "enemy": "runestone_ram", "count": 3, "bar": 0, "every": 32 },
-      { "enemy": "shardling", "count": 12, "bar": 2, "every": 6 }
+      { "enemy": "shardling", "count": 20, "bar": 0, "every": 6 }
     ] },
     { "bars": 16, "spawns": [
-      { "enemy": "hushbell", "count": 8, "bar": 0, "every": 12 },
-      { "enemy": "shardling", "count": 16, "bar": 6, "every": 4 }
-    ] },
-    { "bars": 16, "spawns": [
-      { "enemy": "runestone_ram", "count": 5, "bar": 0, "every": 24 },
+      { "enemy": "shardling", "count": 16, "bar": 0, "every": 6 },
       { "enemy": "hushbell", "count": 6, "bar": 4, "every": 16 }
     ] },
     { "bars": 16, "spawns": [
-      { "enemy": "shardling", "count": 24, "bar": 0, "every": 4 },
-      { "enemy": "runestone_ram", "count": 4, "bar": 6, "every": 24 },
-      { "enemy": "hushbell", "count": 6, "bar": 2, "every": 16 }
+      { "enemy": "runestone_ram", "count": 4, "bar": 0, "every": 32 },
+      { "enemy": "shardling", "count": 20, "bar": 2, "every": 6 }
+    ] },
+    { "bars": 16, "spawns": [
+      { "enemy": "hushbell", "count": 10, "bar": 0, "every": 12 },
+      { "enemy": "shardling", "count": 24, "bar": 6, "every": 4 }
+    ] },
+    { "bars": 16, "spawns": [
+      { "enemy": "runestone_ram", "count": 6, "bar": 0, "every": 24 },
+      { "enemy": "hushbell", "count": 8, "bar": 4, "every": 16 },
+      { "enemy": "shardling", "count": 16, "bar": 8, "every": 4 }
+    ] },
+    { "bars": 16, "spawns": [
+      { "enemy": "shardling", "count": 32, "bar": 0, "every": 4 },
+      { "enemy": "runestone_ram", "count": 6, "bar": 6, "every": 20 },
+      { "enemy": "hushbell", "count": 8, "bar": 2, "every": 16 }
     ] },
     { "bars": 16, "spawns": [
       { "enemy": "ram_boss", "count": 1, "bar": 0, "every": 1 },
-      { "enemy": "shardling", "count": 16, "bar": 4, "every": 8 },
-      { "enemy": "hushbell", "count": 6, "bar": 8, "every": 8 }
+      { "enemy": "shardling", "count": 24, "bar": 4, "every": 6 },
+      { "enemy": "hushbell", "count": 8, "bar": 8, "every": 8 }
+    ] },
+    { "bars": 16, "spawns": [
+      { "enemy": "hushbell", "count": 16, "bar": 0, "every": 8 },
+      { "enemy": "runestone_ram", "count": 6, "bar": 4, "every": 24 },
+      { "enemy": "shardling", "count": 24, "bar": 8, "every": 4 }
+    ] },
+    { "bars": 16, "spawns": [
+      { "enemy": "shardling", "count": 40, "bar": 0, "every": 3 },
+      { "enemy": "runestone_ram", "count": 8, "bar": 4, "every": 20 },
+      { "enemy": "hushbell", "count": 10, "bar": 8, "every": 10 }
+    ] },
+    { "bars": 16, "spawns": [
+      { "enemy": "runestone_ram", "count": 10, "bar": 0, "every": 16 },
+      { "enemy": "hushbell", "count": 14, "bar": 2, "every": 10 },
+      { "enemy": "shardling", "count": 32, "bar": 8, "every": 3 }
+    ] },
+    { "bars": 16, "spawns": [
+      { "enemy": "ram_boss", "count": 2, "bar": 0, "every": 64 },
+      { "enemy": "runestone_ram", "count": 6, "bar": 4, "every": 24 },
+      { "enemy": "shardling", "count": 40, "bar": 6, "every": 3 },
+      { "enemy": "hushbell", "count": 12, "bar": 8, "every": 8 }
     ] }
   ]
 }
