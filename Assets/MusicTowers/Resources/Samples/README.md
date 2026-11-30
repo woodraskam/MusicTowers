@@ -32,3 +32,30 @@ Second set, from the full FM-1 library (same processing):
 | `Keys/epiano` | FM6 / TINE EP | E4 (64) |
 | `Keys/bells` | FM6 / GLASS BELL | E4 (64) |
 | `Synth/pad` | ANALOG / WARM PAD | E4 (64) |
+
+Third set, named for the larger segment library (same processing). Where the FM-1 has no real match, the last column says what stands in.
+
+| Sample | SLOOP sound | Note | Match |
+|---|---|---|---|
+| `Drums/kick_808` | ANALOG / 808 BOOM at E2 |  |  |
+| `Drums/snare_brush` | drum kit snare 2, soft hit |  | no brush kit on the FM-1: closest is a soft snare 2 |
+| `Drums/hat_open` | drum kit open hat (GM 46) |  |  |
+| `Drums/tambourine` | drum kit shaker, soft hit |  | no tambourine on the FM-1: a soft shaker stands in |
+| `Drums/conga` | drum kit conga (GM 63) |  |  |
+| `Drums/bongo` | PHYS / HAND DRUM at E4 |  | no bongo preset: a high hand drum |
+| `Drums/clave` | PHYS / WOOD BLOCK at E4 |  | no clave preset: a wood block |
+| `Drums/splash` | drum kit crash, soft hit |  | no splash cymbal: a soft crash |
+| `Bass/bass_fretless` | FM6 / ROUND BASS | E2 (40) | no fretless preset: the smoothest round bass |
+| `Bass/bass_fm` | DIGITAL / FM BASS | E2 (40) |  |
+| `Bass/bass_acid` | ANALOG / ACID 303 | E2 (40) |  |
+| `Guitar/guitar_muted` | PHYS / MUTED GTR | E3 (52) |  |
+| `Guitar/guitar_12string` | PHYS / STEEL GTR, E3 plus E4 octave at -6 dB | E3 (52) | no 12-string preset: steel guitar doubled an octave up |
+| `Guitar/guitar_fuzz` | PHYS / STEEL GTR through tanh drive | E3 (52) | no distorted guitar preset: steel guitar with fuzz added after recording |
+| `Keys/piano` | SAMPLE / GRAND PNO | E4 (64) |  |
+| `Keys/clav` | DIGITAL / CLAV | E4 (64) |  |
+| `Keys/harpsichord` | DIGITAL / HARP | E4 (64) | no harpsichord preset: the bright plucked FM harp |
+| `Keys/vibes` | SAMPLE / VIBES | E4 (64) |  |
+| `Keys/marimba` | DIGITAL / MARIMBA | E4 (64) |  |
+| `Synth/lead_saw` | ANALOG / SUPERSAW | E4 (64) |  |
+| `Synth/arp_pluck` | ANALOG / TRAP PLUCK | E4 (64) |  |
+| `Synth/choir` | VOICE / CHOIR AAH | E4 (64) |  |
