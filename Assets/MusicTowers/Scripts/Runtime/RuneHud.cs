@@ -60,6 +60,14 @@ namespace MusicTowers
             _marker.SetActive(false);
         }
 
+        /// <summary>Opens the build panel on a pad with one track card picked (as a click would), for the autopilot.</summary>
+        public void PickBuild(Pad pad, Instrument instrument, int card)
+        {
+            Select(pad);
+            _building = instrument;
+            _buildPick = card;
+        }
+
         public void Select(Pad pad)
         {
             if (_selected != null && _selected != pad && _selected.Tower != null) _selected.Tower.EndPreview();
@@ -133,6 +141,18 @@ namespace MusicTowers
 
         void Update()
         {
+            // Picking a track card for a new tower plays it in the live mix (sound only) until it's built or dropped.
+            if (_runner)
+            {
+                SegmentDef preview = null;
+                if (_selected != null && _selected.Tower == null && _building is { } inst && _buildPick >= 0)
+                {
+                    var offer = _runner.BuildOffer(inst);
+                    if (_buildPick < offer.Count) preview = offer[_buildPick];
+                }
+                _runner.PreviewBuild(preview);
+            }
+
             // A smooth song position for the scrolling beat track (dspTime moves in audio-buffer jumps).
             var c = _runner ? _runner.Conductor : null;
             if (c == null || !c.Running) { _smoothStep = double.NaN; return; }
@@ -294,7 +314,7 @@ namespace MusicTowers
             var inst = _building.Value;
             var segs = _runner.BuildOffer(inst);
             Title(inner, $"BUILD: {inst.ToString().ToUpperInvariant()}");
-            Text(new Rect(inner.x, inner.y + 38, inner.width, 26), "Pick a track to play here" + speaker, _small, Parchment, TextAnchor.UpperCenter);
+            Text(new Rect(inner.x, inner.y + 38, inner.width, 26), "Pick a track to hear it in the mix, then build it" + speaker, _small, Parchment, TextAnchor.UpperCenter);
             var names = new string[segs.Count];
             var costs = new int[segs.Count];
             for (var i = 0; i < segs.Count; i++) { names[i] = segs[i].name; costs[i] = segs[i].cost; }
