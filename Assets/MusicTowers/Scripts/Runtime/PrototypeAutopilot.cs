@@ -40,7 +40,7 @@ namespace MusicTowers
             if (_runner == null || _done) return;
             if (_runner.WaveIndex != _lastWave || _runner.State != _lastState)
             {
-                Debug.Log($"[Autopilot] t={Time.time:0}s {_runner.State} wave {_runner.WaveIndex + 1}/{_runner.WaveCount}, groove {_runner.Groove}, " +
+                Debug.Log($"[Autopilot] t={Time.time:0}s fps={Time.frameCount / Mathf.Max(1f, Time.realtimeSinceStartup):0} {_runner.State} wave {_runner.WaveIndex + 1}/{_runner.WaveCount}, groove {_runner.Groove}, " +
                           $"fans {_runner.Fans}/{_runner.StartFans}, kills {_runner.Kills}, leaks {_runner.Leaks}, " +
                           $"towers [{string.Join(", ", _runner.Towers.Select(t => $"{t.Instrument} t{t.Tier}"))}]");
                 if (_runner.State == LevelState.Wave && _runner.WaveIndex is 1 or 4 or 7) Shot($"wave{_runner.WaveIndex + 1}");
