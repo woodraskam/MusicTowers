@@ -12,7 +12,7 @@ namespace MusicTowers
     ///  - top: Groove, the fans meter (the mosh pit's health), wave counter with the next-wave button;
     ///  - left: the tower palette (drums, bass, guitar, keys, locked synth);
     ///  - right: the build / upgrade panel for the selected pad, with three combo cards, preview, accept and cancel;
-    ///  - bottom: the beat track, one lane per tower with its upcoming hits scrolling into the playhead.
+    ///  - bottom: the beat track, one lane per instrument in play with its towers' upcoming hits scrolling into the playhead.
     /// Same entry points as <see cref="PrototypeHud"/>, which stays as the fallback for load errors.
     /// </summary>
     public sealed class RuneHud : MonoBehaviour
@@ -470,19 +470,36 @@ namespace MusicTowers
 
         // ------------------------------------------------------------------ beat track
 
+        readonly List<Instrument> _laneInst = new();
+        readonly List<int> _laneCount = new();
+
+        /// <summary>
+        /// The beat track: one lane per instrument in play (at most five), not one per tower, so the panel stays short
+        /// however many towers are built. Towers of the same instrument share a lane and their hits are merged.
+        /// </summary>
         void BeatTrack()
         {
             var towers = _runner.Towers;
-            var rows = Mathf.Clamp(towers.Count, 1, 8);
-            const float rowH = 36, labelW = 176;
-            var h = rows * rowH + 64;
+            _laneInst.Clear();
+            _laneCount.Clear();
+            foreach (var inst in Palette)
+            {
+                var n = 0;
+                foreach (var t in towers) if (t.Instrument == inst) n++;
+                if (n == 0) continue;
+                _laneInst.Add(inst);
+                _laneCount.Add(n);
+            }
+            var rows = Mathf.Max(1, _laneInst.Count);
+            const float rowH = 30, labelW = 176;
+            var h = rows * rowH + 60;
             var r = new Rect(12, RefH - h - 6, _w - 24, h);
             Block(r);
             Slice(r, T("panel_beat"), 120, 120, 44, 44, Mathf.Min(0.62f, h / 265f));
 
             var laneX = r.x + labelW + 44;
             var laneW = r.xMax - 56 - laneX;
-            var top = r.y + 32;
+            var top = r.y + 30;
             if (towers.Count == 0)
             {
                 Text(new Rect(r.x + 60, top - 4, r.width - 120, rowH + 8), "Beat track: click a pad by the path to place your first tower.", _body, Parchment, TextAnchor.MiddleCenter);
@@ -506,32 +523,43 @@ namespace MusicTowers
                 Fill(new Rect(x, top - 4, bar ? 2 : 1, rows * rowH + 6), bar ? new Color(1f, 0.82f, 0.45f, 0.55f) : new Color(1f, 1f, 1f, 0.12f));
             }
 
-            for (var row = 0; row < rows; row++)
+            for (var row = 0; row < _laneInst.Count; row++)
             {
-                var t = towers[row];
+                var inst = _laneInst[row];
+                var count = _laneCount[row];
                 var y = top + row * rowH;
-                var col = LaneColor(t.Instrument);
-                // Lane tag and line.
+                var col = LaneColor(inst);
+                // Lane tag (instrument and how many towers play it) and line.
                 var tag = new Rect(r.x + 40, y + 1, labelW, rowH - 3);
                 Slice(tag, T("plaque"), 40, 40, 0, 0, tag.height / 109f);
-                Text(new Rect(tag.x + 18, tag.y, tag.width - 24, tag.height), $"{t.Instrument.ToString().ToUpperInvariant()}  {t.Tier}", _head, Color.Lerp(col, Color.white, 0.35f), size: 17);
+                var label = inst.ToString().ToUpperInvariant() + (count > 1 ? $"  ×{count}" : "");
+                Text(new Rect(tag.x + 18, tag.y, tag.width - 24, tag.height), label, _head, Color.Lerp(col, Color.white, 0.35f), size: 16);
                 Fill(new Rect(laneX, y + rowH / 2 - 1, laneW, 2), new Color(col.r, col.g, col.b, 0.55f));
 
-                var note = T("note_" + t.Instrument.ToString().ToLowerInvariant());
+                var note = T("note_" + inst.ToString().ToLowerInvariant());
                 for (var s = first; s <= first + span; s++)
                 {
                     if (s < 0) continue;
-                    var hit = t.PatternFor(s)?.HitAt(s);
-                    if (hit == null) continue;
+                    // Merge this step's hits from every tower of the instrument: the biggest note, the longest hold.
+                    var size = 0f;
+                    var hold = 0;
+                    foreach (var t in towers)
+                    {
+                        if (t.Instrument != inst) continue;
+                        var hit = t.PatternFor(s)?.HitAt(s);
+                        if (hit == null) continue;
+                        size = Mathf.Max(size, hit.ChordSize >= 3 ? rowH : hit.Accent ? rowH - 4 : rowH - 8);
+                        hold = Mathf.Max(hold, hit.HoldSteps);
+                    }
+                    if (size == 0) continue;
                     var x = X(s);
                     if (x < laneX - 4 || x > laneX + laneW) continue;
                     var past = s < now - 0.5;
-                    if (hit.HoldSteps > 1)
+                    if (hold > 1)
                     {
-                        var hx = Mathf.Min(X(s + hit.HoldSteps), laneX + laneW);
+                        var hx = Mathf.Min(X(s + hold), laneX + laneW);
                         Fill(new Rect(x, y + rowH / 2 - 3, hx - x, 6), new Color(col.r, col.g, col.b, past ? 0.2f : 0.5f));
                     }
-                    var size = hit.ChordSize >= 3 ? 34f : hit.Accent ? 30f : 26f;
                     Img(new Rect(x - size / 2, y + (rowH - size) / 2, size, size), note, past ? new Color(1, 1, 1, 0.35f) : Color.white);
                 }
             }
