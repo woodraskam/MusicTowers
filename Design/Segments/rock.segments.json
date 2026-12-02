@@ -1432,6 +1432,1986 @@
           "pool": "keys_t3"
         }
       ]
+    },
+    {
+      "id": "synth_lead_line",
+      "name": "Lead Line",
+      "instrument": "Synth",
+      "chords": true,
+      "bars": 2,
+      "cost": 120,
+      "description": "A singing lead melody with long held notes: each one stuns.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "lead", "degree": 7, "steps": "x--- ---- x.x. .... | .... .... .... ...."},
+            {"sample": "lead", "degree": 9, "steps": ".... .... .... .... | x--- ---- ---- ...."},
+            {"sample": "lead", "degree": 4, "steps": ".... .... .... x--- | .... .... .... x..."}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "synth_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "synth_t3"
+        }
+      ]
+    },
+    {
+      "id": "synth_warm_pad",
+      "name": "Warm Pad",
+      "instrument": "Synth",
+      "chords": true,
+      "bars": 1,
+      "cost": 120,
+      "description": "A warm pad chord held through every bar: long stuns, big pushes.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "pad", "degree": 0, "steps": "x--- ---- ---- ----", "velocity": 0.55},
+            {"sample": "pad", "degree": 2, "steps": "x--- ---- ---- ----", "velocity": 0.55},
+            {"sample": "pad", "degree": 4, "steps": "x--- ---- ---- ----", "velocity": 0.55}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "synth_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "synth_t3"
+        }
+      ]
+    },
+    {
+      "id": "synth_saw_stabs",
+      "name": "Saw Stabs",
+      "instrument": "Synth",
+      "chords": true,
+      "bars": 1,
+      "cost": 120,
+      "description": "Held saw chords on beats 2 and 4.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "lead_saw", "degree": 0, "steps": ".... x--- .... x---", "velocity": 0.5},
+            {"sample": "lead_saw", "degree": 2, "steps": ".... x--- .... x---", "velocity": 0.5},
+            {"sample": "lead_saw", "degree": 4, "steps": ".... x--- .... x---", "velocity": 0.5}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "synth_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "synth_t3"
+        }
+      ]
+    },
+    {
+      "id": "synth_arp_sequencer",
+      "name": "Arp Sequencer",
+      "instrument": "Synth",
+      "chords": true,
+      "bars": 1,
+      "cost": 120,
+      "description": "A 16th-note arp, then a held top note to freeze the crowd.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "arp_pluck", "degree": 0, "steps": "x... .... .... ....", "velocity": 0.5},
+            {"sample": "arp_pluck", "degree": 2, "steps": ".x.. .... .... ....", "velocity": 0.5},
+            {"sample": "arp_pluck", "degree": 4, "steps": "..x. .... .... ....", "velocity": 0.5},
+            {"sample": "arp_pluck", "degree": 7, "steps": "...x .... .... ....", "velocity": 0.5},
+            {"sample": "arp_pluck", "degree": 4, "steps": ".... x... .... ....", "velocity": 0.5},
+            {"sample": "arp_pluck", "degree": 2, "steps": ".... .x.. .... ....", "velocity": 0.5},
+            {"sample": "lead", "degree": 7, "steps": ".... .... x--- ----", "velocity": 0.5}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "synth_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "synth_t3"
+        }
+      ]
+    },
+    {
+      "id": "synth_choir_swells",
+      "name": "Choir Swells",
+      "instrument": "Synth",
+      "chords": true,
+      "bars": 1,
+      "cost": 120,
+      "description": "A choir swells the chord on every bar.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "choir", "degree": 0, "steps": "x--- ---- ---- ----", "velocity": 0.5},
+            {"sample": "choir", "degree": 2, "steps": "x--- ---- ---- ----", "velocity": 0.5},
+            {"sample": "choir", "degree": 4, "steps": "x--- ---- ---- ----", "velocity": 0.5}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "synth_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "synth_t3"
+        }
+      ]
+    },
+    {
+      "id": "synth_saw_riff",
+      "name": "Saw Riff",
+      "instrument": "Synth",
+      "chords": true,
+      "bars": 2,
+      "cost": 120,
+      "description": "A two-bar saw lead riff with long notes.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "lead_saw", "degree": 0, "octave": 1, "steps": "x--- .... x.x. .... | .... .... .... ...."},
+            {"sample": "lead_saw", "degree": 4, "steps": ".... x--- .... .... | x--- ---- .... ...."},
+            {"sample": "lead_saw", "degree": 2, "octave": 1, "steps": ".... .... .... x--- | .... .... x--- ...."}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "synth_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "synth_t3"
+        }
+      ]
+    },
+    {
+      "id": "synth_octave_drone",
+      "name": "Octave Drone",
+      "instrument": "Synth",
+      "chords": true,
+      "bars": 1,
+      "cost": 120,
+      "description": "A pad drone on the root in two octaves.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "pad", "degree": 0, "octave": -1, "steps": "x--- ---- ---- ----", "velocity": 0.5},
+            {"sample": "pad", "degree": 7, "steps": "x--- ---- ---- ----", "velocity": 0.45}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "synth_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "synth_t3"
+        }
+      ]
+    },
+    {
+      "id": "synth_pluck_bells",
+      "name": "Pluck Bells",
+      "instrument": "Synth",
+      "chords": true,
+      "bars": 1,
+      "cost": 120,
+      "description": "Plucked arps over a held fifth.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "arp_pluck", "degree": 7, "steps": "x.x. x.x. x.x. x.x.", "velocity": 0.4},
+            {"sample": "arp_pluck", "degree": 9, "steps": ".x.. .x.. .x.. .x..", "velocity": 0.4},
+            {"sample": "lead", "degree": 4, "steps": "x--- ---- .... ....", "velocity": 0.45}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "synth_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "synth_t3"
+        }
+      ]
+    },
+    {
+      "id": "synth_sync_wail",
+      "name": "Sync Wail",
+      "instrument": "Synth",
+      "chords": true,
+      "bars": 1,
+      "cost": 120,
+      "description": "A high sync lead wails on the one of every bar.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "lead", "degree": 0, "octave": 1, "steps": "X--- ---- .... ...."}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "synth_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "synth_t3"
+        }
+      ]
+    },
+    {
+      "id": "synth_choir_answer",
+      "name": "Choir Answer",
+      "instrument": "Synth",
+      "chords": true,
+      "bars": 2,
+      "cost": 120,
+      "description": "The choir answers every other bar with a long held chord.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "choir", "degree": 0, "steps": ".... .... .... .... | x--- ---- ---- ----", "velocity": 0.55},
+            {"sample": "choir", "degree": 2, "steps": ".... .... .... .... | x--- ---- ---- ----", "velocity": 0.55},
+            {"sample": "choir", "degree": 4, "steps": ".... .... .... .... | x--- ---- ---- ----", "velocity": 0.55}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "synth_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "synth_t3"
+        }
+      ]
+    },
+    {
+      "id": "drums_industrial_stomp",
+      "name": "Industrial Stomp",
+      "instrument": "Drums",
+      "bars": 2,
+      "cost": 80,
+      "description": "A pounding industrial march: kick on every beat, crushing snare, clanking rims.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "kick", "steps": "x... x... x... x..."},
+            {"sample": "snare", "steps": ".... X... .... X..."},
+            {"sample": "rim", "steps": "..x. ..x. ..xx ..x.", "velocity": 0.5},
+            {"sample": "crash", "steps": "X... .... .... .... | .... .... .... ....", "velocity": 0.45}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "drums_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "drums_t3"
+        }
+      ]
+    },
+    {
+      "id": "drums_big_beat",
+      "name": "Big Beat",
+      "instrument": "Drums",
+      "bars": 2,
+      "cost": 80,
+      "description": "A fat, swaggering breakbeat with an 808 underneath.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "kick_808", "steps": "x... ..x. .... .... | x... ..x. ..x. ...."},
+            {"sample": "snare", "steps": ".... X... .... X..x | .... X... ..x. X..."},
+            {"sample": "hat", "steps": "x.x. x.x. x.x. x.x.", "velocity": 0.4}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "drums_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "drums_t3"
+        }
+      ]
+    },
+    {
+      "id": "drums_war_drums",
+      "name": "War Drums",
+      "instrument": "Drums",
+      "bars": 4,
+      "cost": 80,
+      "description": "Thundering toms and kicks: a battle march.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "tom", "steps": "x..x x... x..x x.xx"},
+            {"sample": "kick", "steps": "x... x... x... x..."},
+            {"sample": "crash", "steps": "X... .... .... .... | .... .... .... .... | .... .... .... .... | .... .... .... ....", "velocity": 0.5}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "drums_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "drums_t3"
+        }
+      ]
+    },
+    {
+      "id": "drums_double_kick",
+      "name": "Double Kick Assault",
+      "instrument": "Drums",
+      "bars": 1,
+      "cost": 80,
+      "description": "Relentless 16th double kicks under a half-time snare.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "kick", "steps": "xxxx xxxx xxxx xxxx", "velocity": 0.55},
+            {"sample": "snare", "steps": ".... .... X... ...."},
+            {"sample": "crash", "steps": "X... .... .... ....", "velocity": 0.4}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "drums_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "drums_t3"
+        }
+      ]
+    },
+    {
+      "id": "drums_slow_motion",
+      "name": "Bullet Time",
+      "instrument": "Drums",
+      "bars": 2,
+      "cost": 80,
+      "description": "A slowed-down half-time crash groove that hangs in the air.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "kick", "steps": "x... .... .... .... | x... .... ..x. ...."},
+            {"sample": "snare", "steps": ".... .... X... ...."},
+            {"sample": "crash", "steps": "X... .... .... .... | .... .... .... ....", "velocity": 0.4},
+            {"sample": "hat_open", "steps": "..x. ..x. ..x. ..x.", "velocity": 0.35}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "drums_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "drums_t3"
+        }
+      ]
+    },
+    {
+      "id": "drums_rooftop_chase",
+      "name": "Rooftop Chase",
+      "instrument": "Drums",
+      "bars": 2,
+      "cost": 80,
+      "description": "A frantic drum-and-bass chase beat.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "kick", "steps": "x... .... ..x. .... | ..x. .... .... ...."},
+            {"sample": "snare", "steps": ".... X... .... X..."},
+            {"sample": "hat", "steps": "x.xx x.xx x.xx x.xx", "velocity": 0.35},
+            {"sample": "ride", "steps": "..x. ..x. ..x. ..x.", "velocity": 0.35}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "drums_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "drums_t3"
+        }
+      ]
+    },
+    {
+      "id": "drums_stadium_stomp",
+      "name": "Stadium Stomp",
+      "instrument": "Drums",
+      "bars": 1,
+      "cost": 80,
+      "description": "Stomp, stomp, clap: a whole arena keeping time.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "kick", "steps": "x.x. .... x.x. ...."},
+            {"sample": "clap", "steps": ".... X... .... X..."},
+            {"sample": "tambourine", "steps": "..x. ..x. ..x. ..x.", "velocity": 0.45}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "drums_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "drums_t3"
+        }
+      ]
+    },
+    {
+      "id": "drums_prog_gallop",
+      "name": "Prog Gallop",
+      "instrument": "Drums",
+      "bars": 4,
+      "cost": 80,
+      "description": "A galloping prog-rock beat with a fill every fourth bar.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "kick", "steps": "x.xx x.xx x.xx x.xx", "velocity": 0.65},
+            {"sample": "snare", "steps": ".... X... .... X... | .... X... .... X... | .... X... .... X... | .... X... .xxx xxxx"},
+            {"sample": "ride", "steps": "x... x... x... x...", "velocity": 0.45}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "drums_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "drums_t3"
+        }
+      ]
+    },
+    {
+      "id": "drums_machine_city",
+      "name": "Machine City",
+      "instrument": "Drums",
+      "bars": 1,
+      "cost": 80,
+      "description": "Cold, mechanical techno-rock: four on the floor and clanks.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "kick", "steps": "x... x... x... x..."},
+            {"sample": "rim", "steps": ".x.. .x.. .x.. .xx.", "velocity": 0.45},
+            {"sample": "snare", "steps": ".... x... .... x...", "velocity": 0.6},
+            {"sample": "hat_open", "steps": "..x. ..x. ..x. ..x.", "velocity": 0.4}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "drums_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "drums_t3"
+        }
+      ]
+    },
+    {
+      "id": "drums_dub_step",
+      "name": "Wobble Step",
+      "instrument": "Drums",
+      "bars": 1,
+      "cost": 80,
+      "description": "A heavy half-time step beat with a lurching kick.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "kick_808", "steps": "x... .... .... ..x."},
+            {"sample": "snare", "steps": ".... .... X... ...."},
+            {"sample": "hat", "steps": "x..x ..x. x..x ..x.", "velocity": 0.35}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "drums_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "drums_t3"
+        }
+      ]
+    },
+    {
+      "id": "drums_blast_beat",
+      "name": "Blast Beat",
+      "instrument": "Drums",
+      "bars": 1,
+      "cost": 80,
+      "description": "Extreme metal blasting: kick and snare on every 16th pair.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "kick", "steps": "x.x. x.x. x.x. x.x.", "velocity": 0.6},
+            {"sample": "snare", "steps": ".x.x .x.x .x.x .x.x", "velocity": 0.5},
+            {"sample": "crash", "steps": "X... .... X... ....", "velocity": 0.4}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "drums_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "drums_t3"
+        }
+      ]
+    },
+    {
+      "id": "drums_tribal_rave",
+      "name": "Tribal Rave",
+      "instrument": "Drums",
+      "bars": 1,
+      "cost": 80,
+      "description": "Congas and toms over a rave kick.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "kick", "steps": "x... x... x... x..."},
+            {"sample": "conga", "steps": "x.xx ..x. x.xx .x..", "velocity": 0.5},
+            {"sample": "tom", "steps": ".... ..x. .... x.x.", "velocity": 0.6}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "drums_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "drums_t3"
+        }
+      ]
+    },
+    {
+      "id": "drums_sync_shuffle",
+      "name": "Glitch Shuffle",
+      "instrument": "Drums",
+      "bars": 1,
+      "cost": 80,
+      "description": "A stuttering, glitchy shuffle.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "kick", "steps": "x..x ..x. .x.. x..."},
+            {"sample": "snare", "steps": ".... X..x .... X.x."},
+            {"sample": "shaker", "steps": "xx.x xx.x xx.x xx.x", "velocity": 0.35}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "drums_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "drums_t3"
+        }
+      ]
+    },
+    {
+      "id": "drums_anthem",
+      "name": "Anthem",
+      "instrument": "Drums",
+      "bars": 1,
+      "cost": 80,
+      "description": "A huge, simple arena anthem beat with crashes on every bar.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "kick", "steps": "x... ..x. x... ...."},
+            {"sample": "snare", "steps": ".... X... .... X..."},
+            {"sample": "crash", "steps": "X... .... .... ....", "velocity": 0.45},
+            {"sample": "ride", "steps": "x.x. x.x. x.x. x.x.", "velocity": 0.35}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "drums_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "drums_t3"
+        }
+      ]
+    },
+    {
+      "id": "drums_odd_meter",
+      "name": "Odd One Out",
+      "instrument": "Drums",
+      "bars": 1,
+      "cost": 80,
+      "description": "A lopsided groove that feels like it's in seven.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "kick", "steps": "x..x ..x. .x.. x.x."},
+            {"sample": "snare", "steps": "...x ..x. ..x. ..x.", "velocity": 0.7},
+            {"sample": "hat", "steps": "x.x. x.x. x.x. x.x.", "velocity": 0.35}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "drums_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "drums_t3"
+        }
+      ]
+    },
+    {
+      "id": "bass_gallop_fuzz",
+      "name": "Fuzz Gallop",
+      "instrument": "Bass",
+      "chords": true,
+      "bars": 1,
+      "cost": 90,
+      "description": "A distorted galloping bass riff on the root.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "bass_synth", "degree": 0, "steps": "x.xx x.xx x.xx x.xx", "velocity": 0.65}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "bass_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "bass_t3"
+        }
+      ]
+    },
+    {
+      "id": "bass_hysteric",
+      "name": "Hysteric Sixteenths",
+      "instrument": "Bass",
+      "chords": true,
+      "bars": 1,
+      "cost": 90,
+      "description": "A frantic 16th-note fuzz riff that runs up the chord.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "bass_synth", "degree": 0, "steps": "xxxx .x.x .x.x ....", "velocity": 0.6},
+            {"sample": "bass_synth", "degree": 2, "steps": ".... .... .... .x.x", "velocity": 0.6},
+            {"sample": "bass_synth", "degree": 3, "steps": ".... .... .... x.x.", "velocity": 0.6},
+            {"sample": "bass_synth", "degree": 4, "steps": ".... .... x.x. ....", "velocity": 0.6},
+            {"sample": "bass_synth", "degree": 7, "steps": ".... x.x. .... ....", "velocity": 0.6}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "bass_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "bass_t3"
+        }
+      ]
+    },
+    {
+      "id": "bass_industrial_pulse",
+      "name": "Industrial Pulse",
+      "instrument": "Bass",
+      "chords": true,
+      "bars": 1,
+      "cost": 90,
+      "description": "A grinding, machine-like 8th-note pulse with octave jabs.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "bass_acid", "degree": 0, "steps": "x.x. x... x.x. ..x.", "velocity": 0.6},
+            {"sample": "bass_acid", "degree": 7, "steps": ".... ..x. .... x...", "velocity": 0.6}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "bass_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "bass_t3"
+        }
+      ]
+    },
+    {
+      "id": "bass_big_beat",
+      "name": "Big Beat Bass",
+      "instrument": "Bass",
+      "chords": true,
+      "bars": 1,
+      "cost": 90,
+      "description": "A swaggering big-beat bass line.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "bass_fm", "degree": 0, "steps": "x..x .... x... ....", "velocity": 0.65},
+            {"sample": "bass_fm", "degree": 3, "steps": ".... ..x. .... ..x.", "velocity": 0.65},
+            {"sample": "bass_fm", "degree": 4, "steps": ".... .... .... x...", "velocity": 0.65}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "bass_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "bass_t3"
+        }
+      ]
+    },
+    {
+      "id": "bass_chase",
+      "name": "Chase Line",
+      "instrument": "Bass",
+      "chords": true,
+      "bars": 1,
+      "cost": 90,
+      "description": "A driving drum-and-bass line that chases the beat.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "bass_synth", "degree": 0, "steps": "x... ..x. .x.. ....", "velocity": 0.65},
+            {"sample": "bass_synth", "degree": 3, "steps": ".... .... .... ...x", "velocity": 0.65},
+            {"sample": "bass_synth", "degree": 4, "steps": ".... .... .... x...", "velocity": 0.65}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "bass_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "bass_t3"
+        }
+      ]
+    },
+    {
+      "id": "bass_doom",
+      "name": "Doom Crawl",
+      "instrument": "Bass",
+      "chords": true,
+      "bars": 1,
+      "cost": 90,
+      "description": "Huge, slow, crushing held notes.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "bass", "degree": -1, "steps": ".... .... .... ..x-", "velocity": 0.75},
+            {"sample": "bass", "degree": 0, "steps": "x--- ---- x--- --..", "velocity": 0.75}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "bass_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "bass_t3"
+        }
+      ]
+    },
+    {
+      "id": "bass_prog_run",
+      "name": "Prog Run",
+      "instrument": "Bass",
+      "chords": true,
+      "bars": 1,
+      "cost": 90,
+      "description": "A prog bass run through the chord every bar.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "bass", "degree": 0, "steps": "x... .... x... ....", "velocity": 0.65},
+            {"sample": "bass", "degree": 2, "steps": "..x. ..x. .... ....", "velocity": 0.65},
+            {"sample": "bass", "degree": 4, "steps": ".... x... ..x. ..x.", "velocity": 0.65},
+            {"sample": "bass", "degree": 7, "steps": ".... .... .... x...", "velocity": 0.65}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "bass_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "bass_t3"
+        }
+      ]
+    },
+    {
+      "id": "bass_octave_fuzz",
+      "name": "Octave Fuzz",
+      "instrument": "Bass",
+      "chords": true,
+      "bars": 1,
+      "cost": 90,
+      "description": "Octave-jumping fuzz 16ths: pure energy.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "bass_synth", "degree": 0, "steps": "x.x. x.x. x.x. x.x.", "velocity": 0.5},
+            {"sample": "bass_synth", "degree": 7, "steps": ".x.x .x.x .x.x .x.x", "velocity": 0.5}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "bass_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "bass_t3"
+        }
+      ]
+    },
+    {
+      "id": "bass_wobble",
+      "name": "Wobble",
+      "instrument": "Bass",
+      "chords": true,
+      "bars": 1,
+      "cost": 90,
+      "description": "A lurching wobble bass with held notes.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "bass_acid", "degree": 0, "steps": "x--- ..x- x--- ....", "velocity": 0.6},
+            {"sample": "bass_acid", "degree": 3, "steps": ".... .... .... x-..", "velocity": 0.6}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "bass_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "bass_t3"
+        }
+      ]
+    },
+    {
+      "id": "bass_machine",
+      "name": "Machine Bass",
+      "instrument": "Bass",
+      "chords": true,
+      "bars": 1,
+      "cost": 90,
+      "description": "A cold, mechanical sequence.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "bass_fm", "degree": 0, "steps": "x.x. x.x. .... ....", "velocity": 0.6},
+            {"sample": "bass_fm", "degree": 3, "steps": ".... .... x.x. ....", "velocity": 0.6},
+            {"sample": "bass_fm", "degree": 4, "steps": ".... .... .... x.x.", "velocity": 0.6}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "bass_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "bass_t3"
+        }
+      ]
+    },
+    {
+      "id": "bass_riff_drop",
+      "name": "Riff Drop",
+      "instrument": "Bass",
+      "chords": true,
+      "bars": 1,
+      "cost": 90,
+      "description": "A heavy riff that drops to the low root.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "bass", "degree": -3, "steps": ".... .... .... ..x.", "velocity": 0.7},
+            {"sample": "bass", "degree": -2, "steps": ".... .... .... .x..", "velocity": 0.7},
+            {"sample": "bass", "degree": -1, "steps": ".... .... .... x...", "velocity": 0.7},
+            {"sample": "bass", "degree": 0, "steps": "x..x ..xx .x.. ....", "velocity": 0.7}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "bass_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "bass_t3"
+        }
+      ]
+    },
+    {
+      "id": "bass_slap_storm",
+      "name": "Slap Storm",
+      "instrument": "Bass",
+      "chords": true,
+      "bars": 1,
+      "cost": 90,
+      "description": "A furious slap-bass storm.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "bass_pluck", "degree": 0, "steps": "x.x. .x.. x.x. .x..", "velocity": 0.6},
+            {"sample": "bass_pluck", "degree": 7, "steps": "...x ...x ...x ..x.", "velocity": 0.6}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "bass_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "bass_t3"
+        }
+      ]
+    },
+    {
+      "id": "bass_anthem",
+      "name": "Anthem Bass",
+      "instrument": "Bass",
+      "chords": true,
+      "bars": 1,
+      "cost": 90,
+      "description": "A big, simple anthem line on the beat.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "bass", "degree": 0, "steps": "x... x... x... ....", "velocity": 0.75},
+            {"sample": "bass", "degree": 4, "steps": ".... .... .... x...", "velocity": 0.75}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "bass_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "bass_t3"
+        }
+      ]
+    },
+    {
+      "id": "bass_menace",
+      "name": "Menace",
+      "instrument": "Bass",
+      "chords": true,
+      "bars": 1,
+      "cost": 90,
+      "description": "A menacing line that creeps up and down.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "bass_fretless", "degree": -1, "steps": ".... .... .... x-..", "velocity": 0.65},
+            {"sample": "bass_fretless", "degree": 0, "steps": "x--. .... x--. ....", "velocity": 0.65},
+            {"sample": "bass_fretless", "degree": 1, "steps": ".... x-.. .... ....", "velocity": 0.65}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "bass_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "bass_t3"
+        }
+      ]
+    },
+    {
+      "id": "guitar_drop_riff",
+      "name": "Drop Riff",
+      "instrument": "Guitar",
+      "chords": true,
+      "bars": 1,
+      "cost": 110,
+      "description": "A crushing drop-tuned power chord riff.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "guitar_fuzz", "degree": 0, "steps": "X..X ..X. X... .X.."},
+            {"sample": "guitar_fuzz", "degree": 4, "steps": "X..X ..X. X... .X.."},
+            {"sample": "guitar_fuzz", "degree": 7, "steps": "X..X ..X. X... .X.."}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "guitar_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "guitar_t3"
+        }
+      ]
+    },
+    {
+      "id": "guitar_gallop_metal",
+      "name": "Metal Gallop",
+      "instrument": "Guitar",
+      "chords": true,
+      "bars": 1,
+      "cost": 110,
+      "description": "A palm-muted metal gallop.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "guitar_fuzz", "degree": 0, "steps": "x.xx x.xx x.xx ....", "velocity": 0.6},
+            {"sample": "guitar_fuzz", "degree": 2, "steps": ".... .... .... ..x.", "velocity": 0.6},
+            {"sample": "guitar_fuzz", "degree": 3, "steps": ".... .... .... x...", "velocity": 0.6}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "guitar_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "guitar_t3"
+        }
+      ]
+    },
+    {
+      "id": "guitar_arena_arps",
+      "name": "Arena Arps",
+      "instrument": "Guitar",
+      "chords": true,
+      "bars": 1,
+      "cost": 110,
+      "description": "Soaring arpeggios that fill a stadium.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "guitar_lead", "degree": 0, "octave": 1, "steps": "x... x... x... ...x", "velocity": 0.45},
+            {"sample": "guitar_lead", "degree": 2, "octave": 1, "steps": ".x.. .x.. .x.. ..x.", "velocity": 0.45},
+            {"sample": "guitar_lead", "degree": 4, "octave": 1, "steps": "..x. ..x. ..x. .x..", "velocity": 0.45},
+            {"sample": "guitar_lead", "degree": 7, "octave": 1, "steps": "...x ...x ...x x...", "velocity": 0.45}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "guitar_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "guitar_t3"
+        }
+      ]
+    },
+    {
+      "id": "guitar_chase_riff",
+      "name": "Chase Riff",
+      "instrument": "Guitar",
+      "chords": true,
+      "bars": 1,
+      "cost": 110,
+      "description": "A tense single-note chase riff.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "guitar_fuzz", "degree": 0, "steps": "x.x. .x.. x.x. ....", "velocity": 0.6},
+            {"sample": "guitar_fuzz", "degree": 3, "steps": "...x .... ...x ....", "velocity": 0.6},
+            {"sample": "guitar_fuzz", "degree": 4, "steps": ".... ...x .... ....", "velocity": 0.6},
+            {"sample": "guitar_fuzz", "degree": 6, "steps": ".... .... .... ...x", "velocity": 0.6},
+            {"sample": "guitar_fuzz", "degree": 7, "steps": ".... .... .... .x..", "velocity": 0.6}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "guitar_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "guitar_t3"
+        }
+      ]
+    },
+    {
+      "id": "guitar_slow_crush",
+      "name": "Slow Crush",
+      "instrument": "Guitar",
+      "chords": true,
+      "bars": 1,
+      "cost": 110,
+      "description": "Huge held power chords, one per bar, ringing out.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "guitar_fuzz", "degree": 0, "steps": "X--- ---- ---- ...."},
+            {"sample": "guitar_fuzz", "degree": 4, "steps": "X--- ---- ---- ...."},
+            {"sample": "guitar_fuzz", "degree": 7, "steps": "X--- ---- ---- ...."}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "guitar_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "guitar_t3"
+        }
+      ]
+    },
+    {
+      "id": "guitar_industrial_chug",
+      "name": "Industrial Chug",
+      "instrument": "Guitar",
+      "chords": true,
+      "bars": 1,
+      "cost": 110,
+      "description": "A mechanical chug with stabs on the off-beats.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "guitar_muted", "degree": 0, "steps": "xx.x .xx. xx.x .x.x", "velocity": 0.55}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "guitar_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "guitar_t3"
+        }
+      ]
+    },
+    {
+      "id": "guitar_tremolo_storm",
+      "name": "Tremolo Storm",
+      "instrument": "Guitar",
+      "chords": true,
+      "bars": 1,
+      "cost": 110,
+      "description": "Tremolo-picked chord tones, a wall of sound.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "guitar_fuzz", "degree": 2, "steps": ".... .... xxxx xxxx", "velocity": 0.4},
+            {"sample": "guitar_fuzz", "degree": 4, "steps": "xxxx xxxx .... ....", "velocity": 0.4}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "guitar_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "guitar_t3"
+        }
+      ]
+    },
+    {
+      "id": "guitar_octave_lead",
+      "name": "Octave Lead",
+      "instrument": "Guitar",
+      "chords": true,
+      "bars": 1,
+      "cost": 110,
+      "description": "A fuzz lead jumping octaves over the band.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "guitar_lead", "degree": 0, "steps": "x-.. x-.. .... x---", "velocity": 0.55},
+            {"sample": "guitar_lead", "degree": 2, "steps": ".... .... ..x- ....", "velocity": 0.55},
+            {"sample": "guitar_lead", "degree": 4, "steps": ".... .... x-.. ....", "velocity": 0.55},
+            {"sample": "guitar_lead", "degree": 7, "steps": "..x- ..x- .... ....", "velocity": 0.55}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "guitar_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "guitar_t3"
+        }
+      ]
+    },
+    {
+      "id": "guitar_harmonic_squeal",
+      "name": "Pinch Squeals",
+      "instrument": "Guitar",
+      "chords": true,
+      "bars": 1,
+      "cost": 110,
+      "description": "Chugs broken by screaming high notes.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "guitar_fuzz", "degree": 0, "steps": "xx.x x... xx.x x...", "velocity": 0.55},
+            {"sample": "guitar_fuzz", "degree": 11, "steps": ".... .... .... ..x-", "velocity": 0.55},
+            {"sample": "guitar_fuzz", "degree": 12, "steps": ".... ..x- .... ....", "velocity": 0.55}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "guitar_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "guitar_t3"
+        }
+      ]
+    },
+    {
+      "id": "guitar_riff_answer",
+      "name": "Call and Response",
+      "instrument": "Guitar",
+      "chords": true,
+      "bars": 2,
+      "cost": 110,
+      "description": "A riff that asks a question and answers it over two bars.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "guitar_fuzz", "degree": 0, "steps": "x.x. .... .... .... | x.x. .... x--- ....", "velocity": 0.6},
+            {"sample": "guitar_fuzz", "degree": 2, "steps": ".... .... .... .... | .... ..x. .... ....", "velocity": 0.6},
+            {"sample": "guitar_fuzz", "degree": 3, "steps": ".... x... .... .... | .... x... .... ....", "velocity": 0.6},
+            {"sample": "guitar_fuzz", "degree": 4, "steps": ".... ..x. .... .... | .... .... .... ....", "velocity": 0.6}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "guitar_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "guitar_t3"
+        }
+      ]
+    },
+    {
+      "id": "guitar_twelve_storm",
+      "name": "Twelve-String Storm",
+      "instrument": "Guitar",
+      "chords": true,
+      "bars": 1,
+      "cost": 110,
+      "description": "Furious twelve-string strumming.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "guitar_12string", "degree": 0, "steps": "x.xx x.xx x.xx x.x.", "velocity": 0.4},
+            {"sample": "guitar_12string", "degree": 2, "steps": "x.xx x.xx x.xx x.x.", "velocity": 0.4},
+            {"sample": "guitar_12string", "degree": 4, "steps": "x.xx x.xx x.xx x.x.", "velocity": 0.4}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "guitar_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "guitar_t3"
+        }
+      ]
+    },
+    {
+      "id": "guitar_stop_start",
+      "name": "Stop Start",
+      "instrument": "Guitar",
+      "chords": true,
+      "bars": 1,
+      "cost": 110,
+      "description": "Hits, silence, hits: tight stop-start chords.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "guitar", "degree": 0, "steps": "X.X. .... X.X. X..."},
+            {"sample": "guitar", "degree": 4, "steps": "X.X. .... X.X. X..."},
+            {"sample": "guitar", "degree": 7, "steps": "X.X. .... X.X. X..."}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "guitar_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "guitar_t3"
+        }
+      ]
+    },
+    {
+      "id": "guitar_space_lead",
+      "name": "Space Lead",
+      "instrument": "Guitar",
+      "chords": true,
+      "bars": 1,
+      "cost": 110,
+      "description": "A slow, soaring lead with long held notes.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "guitar_lead", "degree": 4, "steps": ".... .... .... x---", "velocity": 0.5},
+            {"sample": "guitar_lead", "degree": 7, "steps": "x--- ---- .... ....", "velocity": 0.5},
+            {"sample": "guitar_lead", "degree": 9, "steps": ".... .... x--- ....", "velocity": 0.5}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "guitar_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "guitar_t3"
+        }
+      ]
+    },
+    {
+      "id": "guitar_double_gallop",
+      "name": "Double Gallop",
+      "instrument": "Guitar",
+      "chords": true,
+      "bars": 1,
+      "cost": 110,
+      "description": "Galloping chords in two octaves.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "guitar_fuzz", "degree": 0, "steps": "X.xx X.xx X.xx X.xx", "velocity": 0.5},
+            {"sample": "guitar_fuzz", "degree": 4, "steps": "X.xx X.xx X.xx X.xx", "velocity": 0.5},
+            {"sample": "guitar_fuzz", "degree": 7, "steps": "X.xx X.xx X.xx X.xx", "velocity": 0.5}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "guitar_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "guitar_t3"
+        }
+      ]
+    },
+    {
+      "id": "keys_cathedral",
+      "name": "Cathedral",
+      "instrument": "Keys",
+      "chords": true,
+      "bars": 1,
+      "cost": 100,
+      "description": "Towering organ chords held through every bar.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "organ", "degree": 0, "steps": "x--- ---- ---- ----", "velocity": 0.45},
+            {"sample": "organ", "degree": 2, "steps": "x--- ---- ---- ----", "velocity": 0.45},
+            {"sample": "organ", "degree": 4, "steps": "x--- ---- ---- ----", "velocity": 0.45},
+            {"sample": "organ", "degree": 7, "steps": "x--- ---- ---- ----", "velocity": 0.45}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "keys_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "keys_t3"
+        }
+      ]
+    },
+    {
+      "id": "keys_piano_arps",
+      "name": "Piano Cascades",
+      "instrument": "Keys",
+      "chords": true,
+      "bars": 1,
+      "cost": 100,
+      "description": "Fast, dramatic piano arpeggios.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "piano", "degree": 0, "steps": "x... .... x... ....", "velocity": 0.45},
+            {"sample": "piano", "degree": 2, "steps": ".x.. .x.. .x.. ...x", "velocity": 0.45},
+            {"sample": "piano", "degree": 4, "steps": "..x. x..x ..x. ..x.", "velocity": 0.45},
+            {"sample": "piano", "degree": 7, "steps": "...x ..x. ...x .x..", "velocity": 0.45},
+            {"sample": "piano", "degree": 11, "steps": ".... .... .... x...", "velocity": 0.45}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "keys_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "keys_t3"
+        }
+      ]
+    },
+    {
+      "id": "keys_rachmaninov_stabs",
+      "name": "Grand Stabs",
+      "instrument": "Keys",
+      "chords": true,
+      "bars": 1,
+      "cost": 100,
+      "description": "Huge two-handed piano stabs on the beat.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "piano", "degree": -7, "steps": "X... .... X..X ....", "velocity": 0.55},
+            {"sample": "piano", "degree": 0, "steps": "X... .... X..X ....", "velocity": 0.55},
+            {"sample": "piano", "degree": 2, "steps": "X... .... X..X ....", "velocity": 0.55},
+            {"sample": "piano", "degree": 4, "steps": "X... .... X..X ....", "velocity": 0.55}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "keys_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "keys_t3"
+        }
+      ]
+    },
+    {
+      "id": "keys_glitch_clav",
+      "name": "Glitch Clav",
+      "instrument": "Keys",
+      "chords": true,
+      "bars": 1,
+      "cost": 100,
+      "description": "A stuttering clav riff.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "clav", "degree": 0, "steps": "xx.x .x.. xx.x ....", "velocity": 0.5},
+            {"sample": "clav", "degree": 4, "steps": ".... .... .... ...x", "velocity": 0.5},
+            {"sample": "clav", "degree": 7, "steps": ".... .... .... .x..", "velocity": 0.5}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "keys_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "keys_t3"
+        }
+      ]
+    },
+    {
+      "id": "keys_dark_bells",
+      "name": "Dark Bells",
+      "instrument": "Keys",
+      "chords": true,
+      "bars": 1,
+      "cost": 100,
+      "description": "Slow, ominous bells on the chord.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "bells", "degree": 0, "octave": 1, "steps": "x--- .... .... ....", "velocity": 0.45},
+            {"sample": "bells", "degree": 2, "octave": 1, "steps": ".... .... .... x---", "velocity": 0.45},
+            {"sample": "bells", "degree": 4, "octave": 1, "steps": ".... .... x--- ....", "velocity": 0.45}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "keys_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "keys_t3"
+        }
+      ]
+    },
+    {
+      "id": "keys_harpsichord_storm",
+      "name": "Harpsichord Storm",
+      "instrument": "Keys",
+      "chords": true,
+      "bars": 1,
+      "cost": 100,
+      "description": "A driving baroque harpsichord line.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "harpsichord", "degree": 0, "steps": "x.x. .... x.x. ....", "velocity": 0.4},
+            {"sample": "harpsichord", "degree": 2, "steps": ".x.x .x.x .x.x ....", "velocity": 0.4},
+            {"sample": "harpsichord", "degree": 4, "steps": ".... x.x. .... .x.x", "velocity": 0.4},
+            {"sample": "harpsichord", "degree": 7, "steps": ".... .... .... x.x.", "velocity": 0.4}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "keys_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "keys_t3"
+        }
+      ]
+    },
+    {
+      "id": "keys_organ_riff",
+      "name": "Organ Riff",
+      "instrument": "Keys",
+      "chords": true,
+      "bars": 1,
+      "cost": 100,
+      "description": "A gritty rock-organ riff.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "organ", "degree": 0, "steps": "x.x. .... x.x. ....", "velocity": 0.5},
+            {"sample": "organ", "degree": 2, "steps": ".... ..x. .... ....", "velocity": 0.5},
+            {"sample": "organ", "degree": 3, "steps": ".... x... .... ..x.", "velocity": 0.5},
+            {"sample": "organ", "degree": 4, "steps": ".... .... .... x...", "velocity": 0.5}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "keys_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "keys_t3"
+        }
+      ]
+    },
+    {
+      "id": "keys_epiano_noir",
+      "name": "Noir",
+      "instrument": "Keys",
+      "chords": true,
+      "bars": 1,
+      "cost": 100,
+      "description": "Moody electric piano chords with a sting.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "epiano", "degree": 0, "steps": "x--- .... ..x- ....", "velocity": 0.5},
+            {"sample": "epiano", "degree": 2, "steps": "x--- .... ..x- ....", "velocity": 0.5},
+            {"sample": "epiano", "degree": 4, "steps": "x--- .... ..x- ....", "velocity": 0.5},
+            {"sample": "epiano", "degree": 6, "steps": "x--- .... ..x- ....", "velocity": 0.5}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "keys_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "keys_t3"
+        }
+      ]
+    },
+    {
+      "id": "keys_marimba_machine",
+      "name": "Marimba Machine",
+      "instrument": "Keys",
+      "chords": true,
+      "bars": 1,
+      "cost": 100,
+      "description": "A relentless mechanical marimba pattern.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "marimba", "degree": 0, "steps": "x... .... x... ....", "velocity": 0.45},
+            {"sample": "marimba", "degree": 4, "steps": "..x. ..x. ..x. ....", "velocity": 0.45},
+            {"sample": "marimba", "degree": 7, "steps": ".... x... .... x...", "velocity": 0.45},
+            {"sample": "marimba", "degree": 9, "steps": ".... .... .... ..x.", "velocity": 0.45}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "keys_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "keys_t3"
+        }
+      ]
+    },
+    {
+      "id": "keys_vibes_tension",
+      "name": "Tension",
+      "instrument": "Keys",
+      "chords": true,
+      "bars": 1,
+      "cost": 100,
+      "description": "Shimmering vibes that never quite resolve.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "vibes", "degree": 1, "steps": ".... .... .... x---", "velocity": 0.4},
+            {"sample": "vibes", "degree": 3, "steps": "x--- .... x--- ....", "velocity": 0.4},
+            {"sample": "vibes", "degree": 4, "steps": ".... x--- .... ....", "velocity": 0.4}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "keys_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "keys_t3"
+        }
+      ]
+    },
+    {
+      "id": "keys_piano_pound",
+      "name": "Piano Pound",
+      "instrument": "Keys",
+      "chords": true,
+      "bars": 1,
+      "cost": 100,
+      "description": "Pounding 8th-note piano chords.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "piano", "degree": 0, "steps": "x.x. x.x. x.x. x.x.", "velocity": 0.45},
+            {"sample": "piano", "degree": 2, "steps": "x.x. x.x. x.x. x.x.", "velocity": 0.45},
+            {"sample": "piano", "degree": 4, "steps": "x.x. x.x. x.x. x.x.", "velocity": 0.45}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "keys_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "keys_t3"
+        }
+      ]
+    },
+    {
+      "id": "keys_chorale",
+      "name": "Chorale",
+      "instrument": "Keys",
+      "chords": true,
+      "bars": 1,
+      "cost": 100,
+      "description": "A slow church-like chorale.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "organ", "degree": 0, "steps": "x--- ---- x--- ----", "velocity": 0.4},
+            {"sample": "organ", "degree": 4, "steps": "x--- ---- x--- ----", "velocity": 0.4},
+            {"sample": "organ", "degree": 7, "steps": "x--- ---- x--- ----", "velocity": 0.4},
+            {"sample": "organ", "degree": 2, "steps": "..x- .... ..x- ....", "velocity": 0.35}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "keys_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "keys_t3"
+        }
+      ]
+    },
+    {
+      "id": "keys_toccata",
+      "name": "Toccata",
+      "instrument": "Keys",
+      "chords": true,
+      "bars": 1,
+      "cost": 100,
+      "description": "A thundering organ toccata run.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "organ", "degree": -1, "octave": 1, "steps": ".... .... .... x...", "velocity": 0.45},
+            {"sample": "organ", "degree": 0, "octave": 1, "steps": ".... .... ..x. ..x.", "velocity": 0.45},
+            {"sample": "organ", "degree": 2, "octave": 1, "steps": ".... .... x... ....", "velocity": 0.45},
+            {"sample": "organ", "degree": 4, "octave": 1, "steps": ".... ..x. .... ....", "velocity": 0.45},
+            {"sample": "organ", "degree": 6, "octave": 1, "steps": "..x. .... .... ....", "velocity": 0.45},
+            {"sample": "organ", "degree": 7, "octave": 1, "steps": "x... x... .... ....", "velocity": 0.45}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "keys_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "keys_t3"
+        }
+      ]
+    },
+    {
+      "id": "synth_code_rain",
+      "name": "Code Rain",
+      "instrument": "Synth",
+      "chords": true,
+      "bars": 1,
+      "cost": 120,
+      "description": "Falling green-screen arpeggios that never stop.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "arp_pluck", "degree": 0, "steps": ".... .... .... ..x.", "velocity": 0.4},
+            {"sample": "arp_pluck", "degree": 2, "steps": ".... .... ..x. .x.x", "velocity": 0.4},
+            {"sample": "arp_pluck", "degree": 4, "steps": ".... ..x. .x.. x...", "velocity": 0.4},
+            {"sample": "arp_pluck", "degree": 7, "steps": "..x. .x.. x..x ....", "velocity": 0.4},
+            {"sample": "arp_pluck", "degree": 9, "steps": ".x.. x..x .... ....", "velocity": 0.4},
+            {"sample": "arp_pluck", "degree": 12, "steps": "x..x .... .... ....", "velocity": 0.4}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "synth_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "synth_t3"
+        }
+      ]
+    },
+    {
+      "id": "synth_agent_siren",
+      "name": "Siren",
+      "instrument": "Synth",
+      "chords": true,
+      "bars": 1,
+      "cost": 120,
+      "description": "A wailing saw siren held over each chord.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "lead_saw", "degree": 7, "octave": 1, "steps": "x--- ---- .... ....", "velocity": 0.45},
+            {"sample": "lead_saw", "degree": 9, "octave": 1, "steps": ".... .... x--- ----", "velocity": 0.45}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "synth_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "synth_t3"
+        }
+      ]
+    },
+    {
+      "id": "synth_red_alert",
+      "name": "Red Alert",
+      "instrument": "Synth",
+      "chords": true,
+      "bars": 1,
+      "cost": 120,
+      "description": "Urgent pulsing saw stabs.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "lead_saw", "degree": 0, "steps": "x.x. x.x. x--- ....", "velocity": 0.4},
+            {"sample": "lead_saw", "degree": 2, "steps": "x.x. x.x. x--- ....", "velocity": 0.4},
+            {"sample": "lead_saw", "degree": 4, "steps": "x.x. x.x. x--- ....", "velocity": 0.4}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "synth_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "synth_t3"
+        }
+      ]
+    },
+    {
+      "id": "synth_space_choir",
+      "name": "Space Choir",
+      "instrument": "Synth",
+      "chords": true,
+      "bars": 1,
+      "cost": 120,
+      "description": "A vast choir held under everything.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "choir", "degree": 0, "steps": "x--- ---- ---- ----", "velocity": 0.45},
+            {"sample": "choir", "degree": 4, "steps": "x--- ---- ---- ----", "velocity": 0.45},
+            {"sample": "choir", "degree": 7, "steps": "x--- ---- ---- ----", "velocity": 0.45}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "synth_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "synth_t3"
+        }
+      ]
+    },
+    {
+      "id": "synth_arp_gallop",
+      "name": "Arp Gallop",
+      "instrument": "Synth",
+      "chords": true,
+      "bars": 1,
+      "cost": 120,
+      "description": "A galloping synth arp straight out of arena prog.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "arp_pluck", "degree": 0, "steps": "x... .... x... ....", "velocity": 0.4},
+            {"sample": "arp_pluck", "degree": 4, "steps": "..xx ..xx ..xx ....", "velocity": 0.4},
+            {"sample": "arp_pluck", "degree": 7, "steps": ".... x... .... x...", "velocity": 0.4},
+            {"sample": "arp_pluck", "degree": 9, "steps": ".... .... .... ..xx", "velocity": 0.4}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "synth_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "synth_t3"
+        }
+      ]
+    },
+    {
+      "id": "synth_drone_wall",
+      "name": "Drone Wall",
+      "instrument": "Synth",
+      "chords": true,
+      "bars": 1,
+      "cost": 120,
+      "description": "A thick saw drone that freezes the crowd.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "lead_saw", "degree": 0, "octave": -1, "steps": "x--- ---- ---- ----", "velocity": 0.5}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "synth_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "synth_t3"
+        }
+      ]
+    },
+    {
+      "id": "synth_lead_scream",
+      "name": "Lead Scream",
+      "instrument": "Synth",
+      "chords": true,
+      "bars": 1,
+      "cost": 120,
+      "description": "A screaming lead with long bends.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "lead", "degree": 0, "octave": 1, "steps": "x--- .... .... ....", "velocity": 0.5},
+            {"sample": "lead", "degree": 2, "octave": 1, "steps": ".... x--- .... ....", "velocity": 0.5},
+            {"sample": "lead", "degree": 4, "octave": 1, "steps": ".... .... x--- ....", "velocity": 0.5},
+            {"sample": "lead", "degree": 7, "octave": 1, "steps": ".... .... .... x---", "velocity": 0.5}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "synth_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "synth_t3"
+        }
+      ]
+    },
+    {
+      "id": "synth_pad_swell",
+      "name": "Pad Swell",
+      "instrument": "Synth",
+      "chords": true,
+      "bars": 2,
+      "cost": 120,
+      "description": "A pad that swells every two bars.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "pad", "degree": 0, "steps": "x--- ---- ---- ---- | .... .... .... ....", "velocity": 0.5},
+            {"sample": "pad", "degree": 2, "steps": "x--- ---- ---- ---- | .... .... .... ....", "velocity": 0.5},
+            {"sample": "pad", "degree": 4, "steps": "x--- ---- ---- ---- | .... .... .... ....", "velocity": 0.5},
+            {"sample": "pad", "degree": 7, "steps": "x--- ---- ---- ---- | .... .... .... ....", "velocity": 0.5}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "synth_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "synth_t3"
+        }
+      ]
+    },
+    {
+      "id": "synth_bullet_time",
+      "name": "Bullet Time Hits",
+      "instrument": "Synth",
+      "chords": true,
+      "bars": 1,
+      "cost": 120,
+      "description": "Huge held hits that freeze the action.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "lead_saw", "degree": 0, "steps": "X--- ---- .... ....", "velocity": 0.5},
+            {"sample": "lead_saw", "degree": 4, "steps": "X--- ---- .... ....", "velocity": 0.5},
+            {"sample": "lead_saw", "degree": 7, "steps": "X--- ---- .... ....", "velocity": 0.5}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "synth_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "synth_t3"
+        }
+      ]
+    },
+    {
+      "id": "synth_sequencer",
+      "name": "Sequencer",
+      "instrument": "Synth",
+      "chords": true,
+      "bars": 1,
+      "cost": 120,
+      "description": "A classic 16th-note sequencer pattern with a held top note.",
+      "tiers": [
+        {
+          "lanes": [
+            {"sample": "arp_pluck", "degree": 0, "steps": "xxx. xxx. xxx. x...", "velocity": 0.4},
+            {"sample": "arp_pluck", "degree": 7, "steps": "...x ...x ...x ....", "velocity": 0.4},
+            {"sample": "lead", "degree": 7, "steps": ".... .... .... x---", "velocity": 0.45}
+          ]
+        },
+        {
+          "cost": 60,
+          "pool": "synth_t2"
+        },
+        {
+          "cost": 100,
+          "pool": "synth_t3"
+        }
+      ]
     }
   ],
   "pools": [
@@ -1534,6 +3514,20 @@
           "description": "Deep 808 kicks double the groove.",
           "lanes": [
             {"sample": "kick_808", "steps": "x... .... ..x. ....", "velocity": 0.7}
+          ]
+        },
+        {
+          "name": "Industrial Clank",
+          "description": "Metallic rim clanks on the off 16ths.",
+          "lanes": [
+            {"sample": "rim", "steps": ".x.x .x.x .x.x .x.x", "velocity": 0.35}
+          ]
+        },
+        {
+          "name": "Double Time Hats",
+          "description": "Hats double up: pure adrenaline.",
+          "lanes": [
+            {"sample": "hat", "steps": "xxxx xxxx xxxx xxxx", "velocity": 0.4}
           ]
         }
       ]
@@ -1641,6 +3635,21 @@
             {"sample": "crash", "steps": ".... .... .... .... | .... .... .... .... | .... .... .... .... | X... X... X... ....", "velocity": 0.6},
             {"sample": "kick", "steps": ".... .... .... .... | .... .... .... .... | .... .... .... .... | X... X... X... ...."}
           ]
+        },
+        {
+          "name": "Blast Burst",
+          "description": "A blast-beat burst closes every fourth bar.",
+          "lanes": [
+            {"sample": "snare", "steps": ".... .... .... .... | .... .... .... .... | .... .... .... .... | .... .... x.x. x.x.", "velocity": 0.6},
+            {"sample": "kick", "steps": ".... .... .... .... | .... .... .... .... | .... .... .... .... | .... .... .x.x .x.x", "velocity": 0.6}
+          ]
+        },
+        {
+          "name": "Arena Crashes",
+          "description": "Crashes on every beat of every fourth bar.",
+          "lanes": [
+            {"sample": "crash", "steps": ".... .... .... .... | .... .... .... .... | .... .... .... .... | X... X... X... X...", "velocity": 0.5}
+          ]
         }
       ]
     },
@@ -1729,6 +3738,13 @@
           "description": "The fifth answers the root on beat 2.",
           "lanes": [
             {"sample": "bass", "degree": 4, "steps": ".... x... .... ....", "velocity": 0.6}
+          ]
+        },
+        {
+          "name": "Fuzz Doubles",
+          "description": "A fuzz synth doubles the root an octave down.",
+          "lanes": [
+            {"sample": "bass_synth", "degree": 0, "octave": -1, "steps": "x... x... x... x...", "velocity": 0.45}
           ]
         }
       ]
@@ -1829,6 +3845,16 @@
           "lanes": [
             {"sample": "bass_fm", "degree": 0, "octave": 1, "steps": "..x. ..x. ..x. ..x.", "velocity": 0.5}
           ]
+        },
+        {
+          "name": "Riff Climax",
+          "description": "A climbing fuzz riff every fourth bar.",
+          "lanes": [
+            {"sample": "bass_synth", "degree": 0, "steps": ".... .... .... .... | .... .... .... .... | .... .... .... .... | ........x.......", "velocity": 0.6},
+            {"sample": "bass_synth", "degree": 3, "steps": ".... .... .... .... | .... .... .... .... | .... .... .... .... | ..........x.....", "velocity": 0.6},
+            {"sample": "bass_synth", "degree": 4, "steps": ".... .... .... .... | .... .... .... .... | .... .... .... .... | ............x...", "velocity": 0.6},
+            {"sample": "bass_synth", "degree": 7, "steps": ".... .... .... .... | .... .... .... .... | .... .... .... .... | ..............x.", "velocity": 0.6}
+          ]
         }
       ]
     },
@@ -1922,6 +3948,13 @@
           "description": "The third doubles the chord's top on the off-beats.",
           "lanes": [
             {"sample": "guitar_clean", "degree": 2, "octave": 1, "steps": "..x. .... ..x. ....", "velocity": 0.4}
+          ]
+        },
+        {
+          "name": "Fuzz Chugs",
+          "description": "Fuzz chugs between the riff's notes.",
+          "lanes": [
+            {"sample": "guitar_fuzz", "degree": 0, "steps": "..x. ..x. ..x. ..x.", "velocity": 0.45}
           ]
         }
       ]
@@ -2025,6 +4058,17 @@
             {"sample": "guitar", "degree": 4, "steps": ".... ...X .... ...."},
             {"sample": "guitar", "degree": 7, "steps": ".... ...X .... ...."}
           ]
+        },
+        {
+          "name": "Arena Solo",
+          "description": "A screaming solo every fourth bar.",
+          "lanes": [
+            {"sample": "guitar_lead", "degree": 4, "steps": ".... .... .... .... | .... .... .... .... | .... .... .... .... | .... .... .... x---", "velocity": 0.5},
+            {"sample": "guitar_lead", "degree": 7, "steps": ".... .... .... .... | .... .... .... .... | .... .... .... .... | x.x. .... ..x- ....", "velocity": 0.5},
+            {"sample": "guitar_lead", "degree": 9, "steps": ".... .... .... .... | .... .... .... .... | .... .... .... .... | .x.x .x.. x-.. ....", "velocity": 0.5},
+            {"sample": "guitar_lead", "degree": 11, "steps": ".... .... .... .... | .... .... .... .... | .... .... .... .... | .... x... .... ....", "velocity": 0.5},
+            {"sample": "guitar_lead", "degree": 12, "steps": ".... .... .... .... | .... .... .... .... | .... .... .... .... | .... ..x- .... ....", "velocity": 0.5}
+          ]
         }
       ]
     },
@@ -2122,6 +4166,14 @@
             {"sample": "organ", "degree": 0, "steps": "..x. .... ..x. ....", "velocity": 0.4},
             {"sample": "organ", "degree": 2, "steps": "..x. .... ..x. ....", "velocity": 0.4},
             {"sample": "organ", "degree": 4, "steps": "..x. .... ..x. ....", "velocity": 0.4}
+          ]
+        },
+        {
+          "name": "Organ Grind",
+          "description": "A gritty organ doubles the root and fifth.",
+          "lanes": [
+            {"sample": "organ", "degree": 0, "steps": ".x.. .x.. .x.. .x..", "velocity": 0.35},
+            {"sample": "organ", "degree": 4, "steps": ".x.. .x.. .x.. .x..", "velocity": 0.35}
           ]
         }
       ]
@@ -2233,6 +4285,152 @@
             {"sample": "marimba", "degree": 4, "steps": ".... .... .... .... | ..........x.....", "velocity": 0.45},
             {"sample": "marimba", "degree": 2, "steps": ".... .... .... .... | ............x...", "velocity": 0.45},
             {"sample": "marimba", "degree": 0, "steps": ".... .... .... .... | ..............x.", "velocity": 0.45}
+          ]
+        },
+        {
+          "name": "Piano Thunder",
+          "description": "Thundering low piano octaves every other bar.",
+          "lanes": [
+            {"sample": "piano", "degree": -7, "steps": ".... .... .... .... | X... .... X..X ....", "velocity": 0.5},
+            {"sample": "piano", "degree": 0, "steps": ".... .... .... .... | X... .... X..X ....", "velocity": 0.5}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "synth_t2",
+      "options": [
+        {
+          "name": "Pad Bed",
+          "description": "A warm pad holds the root and fifth.",
+          "lanes": [
+            {"sample": "pad", "degree": 0, "steps": "x--- ---- ---- ----", "velocity": 0.4},
+            {"sample": "pad", "degree": 4, "steps": "x--- ---- ---- ----", "velocity": 0.4}
+          ]
+        },
+        {
+          "name": "Choir Halo",
+          "description": "A choir holds a halo high above.",
+          "lanes": [
+            {"sample": "choir", "degree": 7, "steps": "x--- ---- ---- ----", "velocity": 0.35},
+            {"sample": "choir", "degree": 9, "steps": "x--- ---- ---- ----", "velocity": 0.35}
+          ]
+        },
+        {
+          "name": "Saw Octave",
+          "description": "A saw lead holds the octave on beat 3.",
+          "lanes": [
+            {"sample": "lead_saw", "degree": 0, "octave": 1, "steps": ".... .... x--- ----", "velocity": 0.45}
+          ]
+        },
+        {
+          "name": "Arp Sparkle",
+          "description": "Plucked arp sparkles in the gaps.",
+          "lanes": [
+            {"sample": "arp_pluck", "degree": 7, "steps": ".x.x .x.x .x.x .x.x", "velocity": 0.35}
+          ]
+        },
+        {
+          "name": "Held Fifth",
+          "description": "The lead holds the fifth for half a bar.",
+          "lanes": [
+            {"sample": "lead", "degree": 4, "steps": "x--- ---- .... ....", "velocity": 0.5}
+          ]
+        },
+        {
+          "name": "Sub Drone",
+          "description": "A low pad drone under everything.",
+          "lanes": [
+            {"sample": "pad", "degree": 0, "octave": -1, "steps": "x--- ---- ---- ----", "velocity": 0.45}
+          ]
+        },
+        {
+          "name": "Echo Lead",
+          "description": "Quiet echoes of the lead on the off-beats.",
+          "lanes": [
+            {"sample": "lead", "degree": 7, "steps": "...x .... ...x ....", "velocity": 0.35}
+          ]
+        },
+        {
+          "name": "Code Sparkle",
+          "description": "Falling arp notes sparkle on top.",
+          "lanes": [
+            {"sample": "arp_pluck", "degree": 9, "steps": "x.x. .x.x x.x. .x.x", "velocity": 0.3}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "synth_t3",
+      "options": [
+        {
+          "name": "Big Swell",
+          "description": "The choir swells the full chord every fourth bar.",
+          "lanes": [
+            {"sample": "choir", "degree": 0, "steps": ".... .... .... .... | .... .... .... .... | .... .... .... .... | x--- ---- ---- ----", "velocity": 0.5},
+            {"sample": "choir", "degree": 2, "steps": ".... .... .... .... | .... .... .... .... | .... .... .... .... | x--- ---- ---- ----", "velocity": 0.5},
+            {"sample": "choir", "degree": 4, "steps": ".... .... .... .... | .... .... .... .... | .... .... .... .... | x--- ---- ---- ----", "velocity": 0.5}
+          ]
+        },
+        {
+          "name": "Saw Siren",
+          "description": "A high saw siren on each half bar.",
+          "lanes": [
+            {"sample": "lead_saw", "degree": 7, "octave": 1, "steps": "x--- ---- x--- ----", "velocity": 0.4}
+          ]
+        },
+        {
+          "name": "Arp Climb",
+          "description": "An arp climbs every fourth bar.",
+          "lanes": [
+            {"sample": "arp_pluck", "degree": 0, "steps": ".... .... .... .... | .... .... .... .... | .... .... .... .... | ........x.......", "velocity": 0.5},
+            {"sample": "arp_pluck", "degree": 2, "steps": ".... .... .... .... | .... .... .... .... | .... .... .... .... | ..........x.....", "velocity": 0.5},
+            {"sample": "arp_pluck", "degree": 4, "steps": ".... .... .... .... | .... .... .... .... | .... .... .... .... | ............x...", "velocity": 0.5},
+            {"sample": "arp_pluck", "degree": 7, "steps": ".... .... .... .... | .... .... .... .... | .... .... .... .... | ..............x.", "velocity": 0.5}
+          ]
+        },
+        {
+          "name": "Choir Ninth",
+          "description": "The choir adds a held ninth.",
+          "lanes": [
+            {"sample": "choir", "degree": 8, "steps": "x--- ---- ---- ----", "velocity": 0.35}
+          ]
+        },
+        {
+          "name": "Riser",
+          "description": "A saw riser climbs up the scale every fourth bar.",
+          "lanes": [
+            {"sample": "lead_saw", "degree": 0, "steps": ".... .... .... .... | .... .... .... .... | .... .... .... .... | x-..............", "velocity": 0.45},
+            {"sample": "lead_saw", "degree": 1, "steps": ".... .... .... .... | .... .... .... .... | .... .... .... .... | ..x-............", "velocity": 0.45},
+            {"sample": "lead_saw", "degree": 2, "steps": ".... .... .... .... | .... .... .... .... | .... .... .... .... | ....x-..........", "velocity": 0.45},
+            {"sample": "lead_saw", "degree": 3, "steps": ".... .... .... .... | .... .... .... .... | .... .... .... .... | ......x-........", "velocity": 0.45},
+            {"sample": "lead_saw", "degree": 4, "steps": ".... .... .... .... | .... .... .... .... | .... .... .... .... | ........x-......", "velocity": 0.45},
+            {"sample": "lead_saw", "degree": 5, "steps": ".... .... .... .... | .... .... .... .... | .... .... .... .... | ..........x-....", "velocity": 0.45},
+            {"sample": "lead_saw", "degree": 6, "steps": ".... .... .... .... | .... .... .... .... | .... .... .... .... | ............x-..", "velocity": 0.45},
+            {"sample": "lead_saw", "degree": 7, "steps": ".... .... .... .... | .... .... .... .... | .... .... .... .... | ..............x-", "velocity": 0.45}
+          ]
+        },
+        {
+          "name": "Long Wail",
+          "description": "A long, wailing high note every other bar.",
+          "lanes": [
+            {"sample": "lead", "degree": 9, "steps": "x--- ---- ---- ---- | .... .... .... ....", "velocity": 0.5}
+          ]
+        },
+        {
+          "name": "Sync Stabs",
+          "description": "Syncopated saw stabs on the last 16th of each beat.",
+          "lanes": [
+            {"sample": "lead_saw", "degree": 0, "steps": "...x ...x ...x ...x", "velocity": 0.35},
+            {"sample": "lead_saw", "degree": 2, "steps": "...x ...x ...x ...x", "velocity": 0.35},
+            {"sample": "lead_saw", "degree": 4, "steps": "...x ...x ...x ...x", "velocity": 0.35}
+          ]
+        },
+        {
+          "name": "Siren Wail",
+          "description": "A wailing siren every fourth bar.",
+          "lanes": [
+            {"sample": "lead_saw", "degree": 9, "octave": 1, "steps": ".... .... .... .... | .... .... .... .... | .... .... .... .... | x--- ---- ---- ----", "velocity": 0.45}
           ]
         }
       ]

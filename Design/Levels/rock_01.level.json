@@ -10,6 +10,7 @@
   "groovePerBar": 6,
   "groovePerTowerBar": 1,
   "healthPerWave": 0.3,
+  "synthUnlockWave": 0,
   "progressions": [
     { "name": "i VI III VII", "chords": [0, 5, 2, 6] },
     { "name": "i VII VI VII", "chords": [0, 6, 5, 6] },
@@ -41,13 +42,11 @@
      19, -6
   ],
   "pads": [
-    { "x": -12,   "z": 12.5 },
     { "x": -8.5,  "z": 6 },
     { "x": -3.5,  "z": 4 },
     { "x": -10,   "z": 0.5, "speaker": true },
     { "x": -16.5, "z": -6 },
     { "x": -11,   "z": -7.5 },
-    { "x": -4,    "z": -12.5 },
     { "x": 1.5,   "z": -7, "speaker": true },
     { "x": 6.5,   "z": -2 },
     { "x": 1.5,   "z": 1 },
@@ -94,16 +93,6 @@
       { "enemy": "hushbell", "count": 16, "bar": 0, "every": 8 },
       { "enemy": "runestone_ram", "count": 6, "bar": 4, "every": 24 },
       { "enemy": "shardling", "count": 24, "bar": 8, "every": 4 }
-    ] },
-    { "bars": 16, "spawns": [
-      { "enemy": "shardling", "count": 40, "bar": 0, "every": 3 },
-      { "enemy": "runestone_ram", "count": 8, "bar": 4, "every": 20 },
-      { "enemy": "hushbell", "count": 10, "bar": 8, "every": 10 }
-    ] },
-    { "bars": 16, "spawns": [
-      { "enemy": "runestone_ram", "count": 10, "bar": 0, "every": 16 },
-      { "enemy": "hushbell", "count": 14, "bar": 2, "every": 10 },
-      { "enemy": "shardling", "count": 32, "bar": 8, "every": 3 }
     ] },
     { "bars": 16, "spawns": [
       { "enemy": "ram_boss", "count": 2, "bar": 0, "every": 64 },
