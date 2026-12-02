@@ -226,6 +226,10 @@ namespace MusicTowers
         public float healthPerWave;
         /// <summary>Chord loops the song can use; one is picked at random each play.</summary>
         public ProgressionDef[] progressions = Array.Empty<ProgressionDef>();
+        /// <summary>
+        /// The synth tower unlocks when this many waves have been cleared (0: from the start, -1: never in this level).
+        /// </summary>
+        public int synthUnlockWave = -1;
         public int fans = 20;
         public int fansHard = 10;
         /// <summary>Bars of build time before wave 1 and between waves (the song keeps looping through them).</summary>

@@ -8,7 +8,7 @@ namespace MusicTowers
     /// A tower plays one segment (at one tier) and fires only on that segment's notes. The conductor schedules the
     /// sound and calls <see cref="OnHit"/> when it plays, so every shot lands on a note you hear. Roles:
     /// Drums steady single-target hits; Bass splash plus slow; Guitar bursts on chords (one target per chord note);
-    /// Keys buff nearby towers while their chords ring; Synth (later) stuns on held notes.
+    /// Keys buff nearby towers while their chords ring; Synth stuns and knocks back on held notes.
     /// </summary>
     public sealed class Tower : MonoBehaviour, IBeatPlayer
     {
@@ -251,11 +251,27 @@ namespace MusicTowers
 
         void FireSynth(StepHit hit, long step, float mult)
         {
+            // Crowd control: every note zaps the lead enemy; a held note sends out a wave that stuns everything in a
+            // small radius for as long as it rings and knocks it back down the path (more notes in the chord, bigger push).
             var target = _runner.FirstInRange(transform.position, Range, step);
             if (target == null) return;
             Beam(target.transform.position, 0.1f);
-            if (target.Damage(2f * mult, step) && hit.HoldSteps > 1)
-                target.Stun(hit.HoldSteps * (float)_runner.Conductor.Clock.SecondsPerStep);
+            if (hit.HoldSteps <= 1)
+            {
+                target.Damage(2.5f * mult, step);
+                return;
+            }
+            const float radius = 2.2f;
+            var seconds = Mathf.Min(1.6f, hit.HoldSteps * (float)_runner.Conductor.Clock.SecondsPerStep);
+            var push = 0.5f + 0.25f * hit.ChordSize;
+            var center = target.transform.position;
+            Ring(center, radius, 0.3f);
+            foreach (var e in _runner.InRadius(center, radius))
+            {
+                if (!e.Damage(1.5f * mult, step)) continue;
+                e.Stun(seconds);
+                e.Knockback(push);
+            }
         }
 
         public void Buff(float mult, float seconds)

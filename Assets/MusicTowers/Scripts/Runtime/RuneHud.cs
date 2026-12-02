@@ -56,6 +56,7 @@ namespace MusicTowers
         public void Init(LevelRunner runner)
         {
             _runner = runner;
+            _runner.Unlocked += OnUnlocked;
             _marker = BuildMarker();
             _marker.SetActive(false);
         }
@@ -183,6 +184,14 @@ namespace MusicTowers
             if (_selected != null) SidePanel();
             BeatTrack();
             if (ShowHelp) Help();
+            if (_unlocked != null && Time.time < _unlockedUntil)
+            {
+                // The unlock banner: big, gold, pulsing for a few seconds.
+                var pulse = 1f + 0.08f * Mathf.Sin(Time.time * 9f);
+                Text(new Rect(_w / 2 - 500, 230, 1000, 70), $"{_unlocked.Value.ToString().ToUpperInvariant()} UNLOCKED!", _head, Gold,
+                    TextAnchor.MiddleCenter, Mathf.RoundToInt(46 * pulse));
+                Text(new Rect(_w / 2 - 500, 296, 1000, 36), "Held notes stun and knock enemies back. Find it in the tower palette.", _body, Parchment, TextAnchor.MiddleCenter);
+            }
             if (_hint != null && Time.time < _hintUntil)
                 Text(new Rect(_w / 2 - 400, 196, 800, 40), _hint, _body, Gold, TextAnchor.MiddleCenter);
             if (_runner.State is LevelState.Won or LevelState.Lost) EndPanel();
@@ -254,7 +263,7 @@ namespace MusicTowers
             {
                 var inst = Palette[i];
                 var sr = new Rect(r.x + 20, r.y + 22 + i * (slot + gap), slot, slot * 195f / 207f);
-                var locked = inst == Instrument.Synth; // unlocked later in the campaign
+                var locked = !_runner.IsUnlocked(inst);
                 var cheapest = Cheapest(inst);
                 var affordable = cheapest >= 0 && _runner.CanAfford(cheapest);
                 var chosen = empty && _building == inst;
@@ -560,6 +569,24 @@ namespace MusicTowers
             Text(new Rect(inner.x, inner.y + 120, inner.width, 30), $"{_runner.Kills} enemies stopped, {_runner.Leaks} got through", _body, Muted, TextAnchor.MiddleCenter);
             if (Button(new Rect(inner.center.x - 140, inner.yMax - 70, 280, 62), "btn_accept", true, label: "PLAY AGAIN"))
                 SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        }
+
+        Instrument? _unlocked;
+        float _unlockedUntil;
+
+        void OnUnlocked(Instrument instrument)
+        {
+            _unlocked = instrument;
+            _unlockedUntil = Time.time + 5f;
+            // A crash and a held synth chord for the fanfare.
+            var cam = Camera.main ? Camera.main.transform.position : Vector3.zero;
+            foreach (var clip in new[] { "Samples/Drums/crash", "Samples/Synth/pad" })
+                if (Resources.Load<AudioClip>(clip) is { } c) AudioSource.PlayClipAtPoint(c, cam, 0.8f);
+        }
+
+        void OnDestroy()
+        {
+            if (_runner) _runner.Unlocked -= OnUnlocked;
         }
 
         void Hint(string s)

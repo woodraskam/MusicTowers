@@ -54,7 +54,7 @@ bar lines. The song starts at step 0 and loops every placed segment from there, 
 - A **hit** is everything on one step. A tower fires once per hit: a three-note chord is one hit of three notes,
   which is what makes guitar burst (one target per note) and keys give the bigger buff.
 - `velocity` (0-1) scales loudness, default 0.8.
-- `instrument` is `Drums`, `Bass`, `Guitar`, `Keys` or `Synth` (Synth unlocks later in the campaign).
+- `instrument` is `Drums`, `Bass`, `Guitar`, `Keys` or `Synth` (open from the start in rock_01; `synthUnlockWave` can lock it until a wave).
 
 ## Instruments
 
@@ -71,6 +71,7 @@ recording exists in `Assets/MusicTowers/Resources/Samples/<Instrument>/<sample>`
 | `segments` | Which `Segments/<name>.segments.json` the level offers |
 | `startGroove` | Groove (in-level money) at the start; kills pay more |
 | `healthPerWave` | Enemy health grows by this fraction each wave |
+| `synthUnlockWave` | The synth tower unlocks after this many waves are cleared (0 from the start, -1 never) |
 | `progressions` | Chord loops `{ name, chords }` the song can use; one is picked at random each play (`-seed N` repeats a play) |
 | `groovePerBar`, `groovePerTowerBar` | Groove paid on every bar line while the song plays, plus this much per tower, so building never stalls |
 | `fans`, `fansHard` | Lives: fans in the mosh pit on Normal and Hard |
@@ -78,7 +79,7 @@ recording exists in `Assets/MusicTowers/Resources/Samples/<Instrument>/<sample>`
 | `swapFee` | Groove to swap a tower's segment (build breaks only; the tier is kept) |
 | `path` | Waypoints as flat `[x0, z0, x1, z1, ...]` in metres on the ground; the mosh pit sits past the last one |
 | `pads` | Tower spots `{x, z}`; `speaker: true` puts a speaker stone beside it (+15% for now, harmony bonus later) |
-| `waves` | 8 to 16 waves (rock_01 has 12), each `{bars, spawns}`; a spawn is `{enemy, count, bar, every}`: the first at `bar` (0-based in the wave), then one every `every` 16ths. Spawns past the wave's end are dropped |
+| `waves` | 8 to 16 waves (rock_01 has 10), each `{bars, spawns}`; a spawn is `{enemy, count, bar, every}`: the first at `bar` (0-based in the wave), then one every `every` 16ths. Spawns past the wave's end are dropped |
 
 Pads must sit at least 1.8 m from the path's centre line (the path is 2 m wide); the validator checks it.
 

@@ -67,6 +67,8 @@ namespace MusicTowers
         bool TryPlace()
         {
             var instrument = Band[_placed % Band.Length];
+            // When the synth is open, every other keys slot goes to a synth.
+            if (instrument == Instrument.Keys && _runner.IsUnlocked(Instrument.Synth) && _placed / Band.Length % 2 == 1) instrument = Instrument.Synth;
             var segments = _runner.BuildOffer(instrument);
             if (segments.Count == 0) return false;
             var segment = segments[_placed / Band.Length % segments.Count];

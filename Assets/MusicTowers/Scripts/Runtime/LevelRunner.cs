@@ -119,9 +119,24 @@ namespace MusicTowers
             _nextSpawn = _spawns.Count;
             WaveIndex++;
             State = LevelState.Build;
+            var unlockedNow = Data.Level.synthUnlockWave > 0 && WaveIndex == Data.Level.synthUnlockWave;
             NextWaveStep = step + (long)Data.Level.breakBars * BeatClock.StepsPerBar;
             Message = WaveIndex < WaveCount ? $"Build break: wave {WaveIndex + 1} in {Data.Level.breakBars} bars" : "Clear the stage!";
+            if (unlockedNow)
+            {
+                Message = "Synth unlocked! Its held notes stun and knock enemies back.";
+                Unlocked?.Invoke(Instrument.Synth);
+                Debug.Log("[MusicTowers] Synth unlocked after wave " + WaveIndex);
+            }
         }
+
+        /// <summary>Raised when an instrument unlocks mid-level (the HUD plays a fanfare).</summary>
+        public event System.Action<Instrument> Unlocked;
+
+        /// <summary>Drums, bass, guitar and keys are always open; the synth opens after the level's unlock wave.</summary>
+        public bool IsUnlocked(Instrument instrument) => instrument != Instrument.Synth
+            || Data.Level.synthUnlockWave == 0
+            || Data.Level.synthUnlockWave > 0 && WaveIndex >= Data.Level.synthUnlockWave;
 
         /// <summary>Skip the rest of the build break: the next wave starts on the next bar line.</summary>
         public void CallWaveNow()

@@ -137,6 +137,9 @@ namespace MusicTowers
 
         public void Stun(float seconds) => _stunUntil = Mathf.Max(_stunUntil, Time.time + seconds);
 
+        /// <summary>Pushes the enemy back along the path (bosses resist: the push is divided by their scale).</summary>
+        public void Knockback(float metres) => Distance = Mathf.Max(0, Distance - metres / Mathf.Max(1f, Def.scale));
+
         void Update()
         {
             if (!Alive) return;
